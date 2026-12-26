@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABIBABU World — Інтерактивне R&amp;D місто-портфоліо</title>
+  <meta
+    name="description"
+    content="Інтерактивний 2D RPG світ-портфоліо R&D команди ABIBABU. Досліджуйте місто, заходьте в будівлі проєктів (СТО, EMS, Blockchain, Пошта, Контакти) та спілкуйтеся з Sam, Dek і Nik."
+  >
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+
+  <!-- Crisp pixel display + clean multilingual UI sans & mono (full Cyrillic + Latin) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="./css/styles.css">
+
+  <script defer src="./js/i18n.js"></script>
+  <script defer src="./js/world.js"></script>
+  <script defer src="./js/engine.js"></script>
+</head>
+<body>
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Full-Viewport Interactive RPG Canvas -->
+  <main class="viewport" aria-label="Інтерактивна карта світу ABIBABU" data-i18n-aria-label="a11y.worldLabel">
+    <canvas
+      id="world-canvas"
+      class="world-canvas"
+      tabindex="0"
+      aria-label="Ігрова карта міста ABIBABU. Використовуйте стрілки для пересування та Enter для входу в будівлі."
+      data-i18n-aria-label="a11y.canvasLabel"
+    ></canvas>
+
+    <!-- ===================================================================
+         Top Floating HUD Bar
+         =================================================================== -->
+    <header class="hud-top">
+      <div class="hud-panel hud-brand">
+        <span class="hud-brand__dot" aria-hidden="true"></span>
+        <div class="hud-brand__text">
+          <h1 class="hud-brand__title">ABIBABU</h1>
+          <span id="zone-indicator" class="hud-brand__zone" data-i18n="zones.square">Центральна площа</span>
+        </div>
+      </div>
+
+      <nav class="hud-panel hud-quicknav" aria-label="Швидкий перехід до будівель" data-i18n-aria-label="a11y.quickNav">
+        <label for="move-to-select" class="move-nav__label" data-i18n="hud.moveTo">Перейти до:</label>
+        <select id="move-to-select" name="destination" class="move-nav__select">
+          <button>
+            <selectedcontent></selectedcontent>
+          </button>
+          <option value="" selected disabled hidden data-i18n="hud.moveToPlaceholder">Оберіть локацію…</option>
+          <option value="sto" data-accent="red"><span class="move-nav__dot" aria-hidden="true"></span><span class="move-nav__text" data-i18n="buildings.sto.nav">Автомобільні сервіси</span></option>
+          <option value="ems" data-accent="teal"><span class="move-nav__dot" aria-hidden="true"></span><span class="move-nav__text" data-i18n="buildings.ems.nav">Системи енергоменеджменту</span></option>
+          <option value="blockchain" data-accent="purple"><span class="move-nav__dot" aria-hidden="true"></span><span class="move-nav__text" data-i18n="buildings.blockchain.nav">Blockchain</span></option>
+          <option value="postal" data-accent="amber"><span class="move-nav__dot" aria-hidden="true"></span><span class="move-nav__text" data-i18n="buildings.postal.nav">Поштові сервіси</span></option>
+          <option value="workshop" data-accent="orange"><span class="move-nav__dot" aria-hidden="true"></span><span class="move-nav__text" data-i18n="buildings.workshop.nav">Майстерня Hardware</span></option>
+          <option value="contact" data-accent="blue"><span class="move-nav__dot" aria-hidden="true"></span><span class="move-nav__text" data-i18n="buildings.contact.nav">Контакт-центр</span></option>
+        </select>
+      </nav>
+
+      <div class="hud-controls">
+        <div class="hud-panel lang-switch" role="group" aria-label="Вибір мови" data-i18n-aria-label="controls.langGroup">
+          <button type="button" class="lang-btn" data-lang="uk" aria-pressed="true" lang="uk">UK</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+
+        <button
+          type="button"
+          id="sound-toggle"
+          class="hud-panel hud-icon-btn"
+          aria-pressed="false"
+          aria-label="Увімкнути ретро-звуки"
+          data-i18n-aria-label="controls.soundToggle"
+        >
+          <span id="sound-icon" aria-hidden="true">🔇</span>
+        </button>
+
+        <button
+          type="button"
+          id="help-toggle"
+          class="hud-panel hud-icon-btn"
+          aria-label="Керування та легенда"
+          data-i18n-aria-label="controls.helpToggle"
+        >
+          <span aria-hidden="true">?</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         Bottom Left Controls Hint
+         =================================================================== -->
+    <aside class="hud-hint hud-panel" aria-label="Підказка керування" data-i18n-aria-label="a11y.controlsHint">
+      <span class="keycap">←↑↓→</span>
+      <span data-i18n="hud.move">рух</span>
+      <span class="hud-sep" aria-hidden="true">·</span>
+      <span class="keycap">Space</span>
+      <span data-i18n="hud.interact">увійти / розмова</span>
+      <span class="hud-sep" aria-hidden="true">·</span>
+      <span data-i18n="hud.click">Клік по будівлі або NPC</span>
+    </aside>
+
+    <!-- ===================================================================
+         Bottom Right Live Minimap (Desktop — Click to Open Regional Map)
+         =================================================================== -->
+    <button
+      type="button"
+      id="minimap-trigger"
+      class="hud-minimap hud-panel"
+      aria-label="Мінікарта міста — натисніть, щоб відкрити карту регіону"
+      data-i18n-aria-label="a11y.minimap"
+    >
+      <canvas id="minimap-canvas" width="136" height="136"></canvas>
+    </button>
+
+    <!-- ===================================================================
+         Mobile On-Screen D-Pad & Action Button
+         =================================================================== -->
+    <div class="touch-controls" aria-label="Сенсорне керування" data-i18n-aria-label="a11y.touchControls">
+      <div class="dpad">
+        <button type="button" class="dpad__btn dpad__up" data-dir="up" aria-label="Вгору">▲</button>
+        <button type="button" class="dpad__btn dpad__left" data-dir="left" aria-label="Ліворуч">◀</button>
+        <button type="button" class="dpad__btn dpad__down" data-dir="down" aria-label="Вниз">▼</button>
+        <button type="button" class="dpad__btn dpad__right" data-dir="right" aria-label="Праворуч">▶</button>
+      </div>
+      <button type="button" id="touch-action" class="action-btn" aria-label="Дія">A</button>
+    </div>
+
+    <!-- ===================================================================
+         Pokémon-Style Bottom Dialogue Box (NPC Sam / Dek / Nik & Signs)
+         =================================================================== -->
+    <section
+      id="dialogue-box"
+      class="dialogue-box"
+      role="region"
+      aria-label="Діалог персонажа"
+      hidden
+    >
+      <div class="dialogue-box__frame">
+        <div class="dialogue-box__header">
+          <div class="dialogue-box__speaker">
+            <canvas id="dialogue-portrait" class="dialogue-box__portrait" width="48" height="48"></canvas>
+            <div>
+              <strong id="dialogue-name" class="dialogue-box__name">Sam</strong>
+              <span id="dialogue-role" class="dialogue-box__role">Lead Engineer</span>
+            </div>
+          </div>
+          <span id="dialogue-step" class="dialogue-box__step">1 / 3</span>
+        </div>
+
+        <p id="dialogue-text" class="dialogue-box__text"></p>
+
+        <div class="dialogue-box__footer">
+          <button type="button" id="dialogue-close" class="pixel-btn pixel-btn--ghost" data-i18n="dialogue.close">
+            Закрити [Esc]
+          </button>
+          <button type="button" id="dialogue-next" class="pixel-btn pixel-btn--primary">
+            <span id="dialogue-next-label" data-i18n="dialogue.next">Далі</span>
+            <span class="dialogue-caret" aria-hidden="true">▼</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       Native Modal Dialog — Building Project Showcase & Contact Center
+       ===================================================================== -->
+  <dialog id="building-modal" class="rpg-modal" closedby="any" aria-labelledby="modal-title">
+    <header class="rpg-modal__header">
+      <div class="rpg-modal__badge-row">
+        <span id="modal-tag" class="rpg-tag">PROJECT</span>
+        <span id="modal-sector" class="rpg-sector">NW SECTOR</span>
+      </div>
+      <button type="button" id="modal-close" class="pixel-btn pixel-btn--ghost">
+        <span data-i18n="modal.exit">Вийти</span>
+        <span aria-hidden="true">×</span>
+      </button>
+    </header>
+
+    <div class="rpg-modal__body">
+      <div class="rpg-modal__hero">
+        <div id="modal-emblem" class="rpg-modal__emblem" aria-hidden="true"></div>
+        <div>
+          <h1 id="modal-title" class="rpg-modal__title">СТО — Авторозборка</h1>
+          <p id="modal-subtitle" class="rpg-modal__subtitle"></p>
+        </div>
+      </div>
+
+      <p id="modal-description" class="rpg-modal__desc"></p>
+
+      <!-- Project Highlights Grid -->
+      <div id="modal-highlights" class="highlights-grid"></div>
+
+      <!-- Architecture / Tech Stack Chips -->
+      <div id="modal-stack-wrap" class="rpg-modal__section">
+        <h2 class="rpg-modal__heading" data-i18n="modal.stackHeading">Технології та екосистеми</h2>
+        <ul id="modal-stack" class="stack-list" role="list"></ul>
+      </div>
+
+      <!-- Impact / Results Metrics -->
+      <div id="modal-metrics-wrap" class="rpg-modal__section">
+        <h2 class="rpg-modal__heading" data-i18n="modal.resultsHeading">Результати впровадження</h2>
+        <dl id="modal-metrics" class="metrics-grid"></dl>
+      </div>
+
+      <!-- Contact Center Exclusive Panel (shown only inside Contact Hub) -->
+      <div id="modal-contact-wrap" class="contact-panel" hidden>
+        <div class="contact-cards">
+          <div class="contact-card">
+            <span class="contact-card__label" data-i18n="contact.emailLabel">Пряма пошта R&amp;D</span>
+            <a class="contact-card__value contact-card__link" href="mailto:hello@abibabu.dev">hello@abibabu.dev</a>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card__label">Telegram / Direct</span>
+            <a class="contact-card__value contact-card__link" href="https://t.me/abibabu_rd" target="_blank" rel="noopener noreferrer">@abibabu_rd</a>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card__label">GitHub</span>
+            <a class="contact-card__value contact-card__link" href="https://github.com/abibabu-rd" target="_blank" rel="noopener noreferrer">github.com/abibabu-rd</a>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card__label" data-i18n="contact.hubsLabel">Міжнародна команда</span>
+            <span class="contact-card__value" data-i18n="contact.hubsValue">Південна Корея · Україна · Чехія · Італія · США</span>
+          </div>
+        </div>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <h2 class="rpg-modal__heading" data-i18n="contact.formHeading">Надіслати запит команді</h2>
+          <div class="contact-form__row">
+            <label class="field">
+              <span class="field__label" data-i18n="contact.nameLabel">Ваше ім'я</span>
+              <input id="c-name" name="name" type="text" class="field__input" autocomplete="name" required>
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="contact.userEmailLabel">Ваш Email</span>
+              <input id="c-email" name="email" type="email" inputmode="email" class="field__input" autocomplete="email" required>
+            </label>
+          </div>
+          <label class="field">
+            <span class="field__label" data-i18n="contact.msgLabel">Повідомлення</span>
+            <textarea id="c-message" name="message" class="field__input field__textarea" required></textarea>
+          </label>
+          <div class="contact-form__actions">
+            <button type="submit" class="pixel-btn pixel-btn--primary" data-i18n="contact.sendBtn">
+              Відкрити лист →
+            </button>
+            <button type="button" id="copy-contact-btn" class="pixel-btn pixel-btn--ghost" data-i18n="contact.copyBtn">
+              Скопіювати контакти
+            </button>
+          </div>
+          <p id="contact-feedback" class="contact-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <footer class="rpg-modal__footer">
+      <button type="button" id="modal-walk-here" class="pixel-btn pixel-btn--ghost" data-i18n="modal.walkToDoor">
+        Перейти до входу на карті
+      </button>
+      <div class="rpg-modal__nav">
+        <button type="button" id="modal-prev" class="pixel-btn pixel-btn--ghost" aria-label="Попередня будівля">←</button>
+        <button type="button" id="modal-next" class="pixel-btn pixel-btn--ghost" aria-label="Наступна будівля">→</button>
+      </div>
+    </footer>
+  </dialog>
+
+  <!-- =====================================================================
+       Native Modal Dialog — Interactive Regional Map
+       ===================================================================== -->
+  <dialog id="region-modal" class="rpg-modal rpg-modal--map" closedby="any" aria-labelledby="region-title">
+    <header class="rpg-modal__header">
+      <div class="rpg-modal__badge-row">
+        <span class="rpg-tag rpg-tag--region" data-i18n="region.tag">REGION MAP</span>
+        <h1 id="region-title" class="region-modal__title" data-i18n="region.title">Карта регіону ABIBABU</h1>
+      </div>
+      <button type="button" id="region-close" class="pixel-btn pixel-btn--ghost">
+        <span data-i18n="modal.exit">Вийти</span>
+        <span aria-hidden="true">×</span>
+      </button>
+    </header>
+
+    <div class="region-modal__body">
+      <div class="region-map-stage">
+        <canvas
+          id="region-map-canvas"
+          class="region-map-canvas"
+          width="960"
+          height="580"
+          aria-label="Карта регіону з горами, лісами, водоймами, пшеничними полями та містом ABIBABU в центрі"
+          data-i18n-aria-label="region.canvasLabel"
+        ></canvas>
+      </div>
+
+      <div class="region-modal__bar">
+        <ul class="region-legend" role="list">
+          <li class="region-legend__item">
+            <span class="region-legend__swatch region-legend__swatch--town" aria-hidden="true"></span>
+            <span data-i18n="region.legend.town">Місто ABIBABU</span>
+          </li>
+          <li class="region-legend__item">
+            <span class="region-legend__swatch region-legend__swatch--wheat" aria-hidden="true"></span>
+            <span data-i18n="region.legend.wheat">Пшеничні поля</span>
+          </li>
+          <li class="region-legend__item">
+            <span class="region-legend__swatch region-legend__swatch--mountains" aria-hidden="true"></span>
+            <span data-i18n="region.legend.mountains">Гори</span>
+          </li>
+          <li class="region-legend__item">
+            <span class="region-legend__swatch region-legend__swatch--forests" aria-hidden="true"></span>
+            <span data-i18n="region.legend.forests">Ліси</span>
+          </li>
+          <li class="region-legend__item">
+            <span class="region-legend__swatch region-legend__swatch--water" aria-hidden="true"></span>
+            <span data-i18n="region.legend.water">Водойми</span>
+          </li>
+        </ul>
+
+        <button type="button" id="region-return" class="pixel-btn pixel-btn--primary" data-i18n="region.returnBtn">
+          Повернутися в місто
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =====================================================================
+       Native Modal Dialog — Controls & World Guide
+       ===================================================================== -->
+  <dialog id="help-modal" class="rpg-modal rpg-modal--compact" closedby="any" aria-labelledby="help-title">
+    <header class="rpg-modal__header">
+      <span class="rpg-tag">WORLD GUIDE</span>
+      <button type="button" id="help-close" class="pixel-btn pixel-btn--ghost">
+        <span data-i18n="modal.exit">Вийти</span>
+        <span aria-hidden="true">×</span>
+      </button>
+    </header>
+    <div class="rpg-modal__body">
+      <h1 id="help-title" class="rpg-modal__title" data-i18n="help.title">Як досліджувати ABIBABU Town</h1>
+      <ul class="help-list">
+        <li><strong data-i18n="help.k1Title">Стрілки / WASD:</strong> <span data-i18n="help.k1Desc">Керуйте персонажем та прогулюйтесь містом.</span></li>
+        <li><strong data-i18n="help.k2Title">Вхід у будівлі:</strong> <span data-i18n="help.k2Desc">Підійдіть до дверей будівлі (або просто клікніть мишкою по будь-якій будівлі), щоб відкрити опис проєкту.</span></li>
+        <li><strong data-i18n="help.k3Title">Клік по карті:</strong> <span data-i18n="help.k3Desc">Клікніть у будь-яку вільну точку дороги чи парку — персонаж сам прокладе маршрут і дійде туди.</span></li>
+        <li><strong data-i18n="help.k4Title">Жителі міста (Sam, Dek, Nik):</strong> <span data-i18n="help.k4Desc">Підійдіть і натисніть Space/Enter або клікніть по NPC, щоб поспілкуватись.</span></li>
+      </ul>
+      <p class="help-credit" data-i18n="help.credit">
+        Авторський 32-bit HD піксель-арт світ ABIBABU Town.
+      </p>
+    </div>
+  </dialog>
+</body>
+</html>
