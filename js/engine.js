@@ -19,7 +19,7 @@
 
   let activeOrientation = detectOrientation();
   let MAP = LAYOUTS[activeOrientation] || LAYOUTS.landscape;
-  let { COLS, ROWS, TILE_SIZE, PLAY_BOUNDS, ROAD_BOUNDS, ROADS, BLOCKS, BUILDINGS, solid, NPCS } = MAP;
+  let { COLS, ROWS, TILE_SIZE, PLAY_BOUNDS, ROAD_BOUNDS, ROADS, BLOCKS, PARKS = [], PROPS = [], BUILDINGS, solid, NPCS } = MAP;
 
   function createNpcEntities(configs) {
     return configs.map((cfg) => ({
@@ -120,7 +120,7 @@
 
   const RM_W = 960;
   const RM_H = 580;
-  const RM_TOWN = { cx: 480, cy: 302, w: 108, h: 72 };
+  const RM_TOWN = { cx: 480, cy: 302, w: 124, h: 72 };
   const regionMapCache = document.createElement("canvas");
   let regionMapCacheDpr = 0;
 
@@ -149,6 +149,8 @@
   loadImage("tex_wheat", "./assets/landscape/tex-wheat.png");
   loadImage("tex_shoulder", "./assets/landscape/tex-shoulder.png");
   loadImage("tex_lawn", "./assets/landscape/tex-lawn.png");
+  loadImage("prop_tree", "./assets/props/tree.png");
+  loadImage("prop_bench", "./assets/props/bench.png");
 
   for (const b of BUILDINGS) {
     loadImage(`b_${b.id}`, b.sprite);
@@ -556,8 +558,46 @@
       drawWheatEdgeFringe(gCtx, shCx1, pbY1, shCx1, H, "right");
     }
 
-    // 7. The 6 Active ABIBABU Cobblestone City Blocks
+    // 7. Active ABIBABU Cobblestone City Blocks + Walkable Central Park Lawn
     for (const blk of BLOCKS) drawSidewalkBlock(gCtx, blk, false);
+
+    for (const pk of PARKS) {
+      const lx = (pk.x + 0.72) * TILE_SIZE;
+      const ly = (pk.y + 0.72) * TILE_SIZE;
+      const lw = (pk.w - 1.44) * TILE_SIZE;
+      const lh = (pk.h - 1.44) * TILE_SIZE;
+      fillTexturedRect(gCtx, images.tex_lawn, lx, ly, lw, lh, 8, 0.55);
+
+      // Warm paved cross-walkway through the middle of the green park
+      fillTexturedRect(
+        gCtx,
+        images.tex_warm,
+        (pk.x + 2.85) * TILE_SIZE,
+        ly + 2,
+        1.3 * TILE_SIZE,
+        lh - 4,
+        3,
+        0.7
+      );
+      fillTexturedRect(
+        gCtx,
+        images.tex_warm,
+        lx + 2,
+        (pk.y + 2.35) * TILE_SIZE,
+        lw - 4,
+        1.3 * TILE_SIZE,
+        3,
+        0.7
+      );
+
+      gCtx.save();
+      gCtx.beginPath();
+      gCtx.roundRect(lx, ly, lw, lh, 8);
+      gCtx.strokeStyle = "rgba(245, 242, 232, 0.75)";
+      gCtx.lineWidth = 2;
+      gCtx.stroke();
+      gCtx.restore();
+    }
 
     state.groundDirty = false;
   }
@@ -848,7 +888,8 @@
     const hModal = document.getElementById("help-modal");
     const rModal = document.getElementById("region-modal");
     const lbModal = document.getElementById("screen-lightbox");
-    return Boolean(bModal?.open || hModal?.open || rModal?.open || lbModal?.open || state.activeDialogue);
+    const wModal = document.getElementById("welcome-modal");
+    return Boolean(bModal?.open || hModal?.open || rModal?.open || lbModal?.open || wModal?.open || state.activeDialogue);
   }
 
   function escapeHtml(str) {
@@ -1316,7 +1357,7 @@
     if (!b) return;
 
     closeDialogue();
-    for (const id of ["building-modal", "help-modal", "region-modal", "screen-lightbox"]) {
+    for (const id of ["building-modal", "help-modal", "region-modal", "screen-lightbox", "welcome-modal"]) {
       const dlg = document.getElementById(id);
       if (dlg?.open) dlg.close();
     }
@@ -1338,6 +1379,9 @@
     player.path = [];
     state.clickTarget = null;
     sfxDoor();
+
+    const wModal = document.getElementById("welcome-modal");
+    if (wModal?.open) wModal.close();
 
     state.activeBuildingId = buildingId;
     state.activeProjectIndex = projectIndex;
@@ -1913,7 +1957,7 @@
 
     activeOrientation = nextOrientation;
     MAP = LAYOUTS[activeOrientation];
-    ({ COLS, ROWS, TILE_SIZE, PLAY_BOUNDS, ROAD_BOUNDS, ROADS, BLOCKS, BUILDINGS, solid, NPCS } = MAP);
+    ({ COLS, ROWS, TILE_SIZE, PLAY_BOUNDS, ROAD_BOUNDS, ROADS, BLOCKS, PARKS = [], PROPS = [], BUILDINGS, solid, NPCS } = MAP);
 
     groundCache.width = COLS * TILE_SIZE;
     groundCache.height = ROWS * TILE_SIZE;
@@ -2073,6 +2117,30 @@
         ctx.arc(px, py, 4, 0, Math.PI * 2);
         ctx.fill();
       }
+    } else if (b.fx === "crm") {
+      const cx = dx + dw * 0.5;
+      const cy = dy + dh * 0.045;
+      const pulse = 0.5 + Math.sin(state.time * 3.4) * 0.3;
+      const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 22);
+      grad.addColorStop(0, `rgba(110, 231, 148, ${pulse * 0.78})`);
+      grad.addColorStop(0.6, `rgba(87, 204, 120, ${pulse * 0.32})`);
+      grad.addColorStop(1, "rgba(87, 204, 120, 0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (b.fx === "web") {
+      const cx = dx + dw * 0.872;
+      const cy = dy + dh * 0.082;
+      const pulse = 0.52 + Math.sin(state.time * 3.8) * 0.32;
+      const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 18);
+      grad.addColorStop(0, `rgba(249, 168, 212, ${pulse * 0.85})`);
+      grad.addColorStop(0.55, `rgba(236, 72, 153, ${pulse * 0.38})`);
+      grad.addColorStop(1, "rgba(236, 72, 153, 0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+      ctx.fill();
     } else if (b.fx === "hardware") {
       // Live glowing oscilloscope sine wave inside left lab window
       const oscX = dx + dw * 0.172;
@@ -2459,6 +2527,11 @@
     for (const blk of BLOCKS) {
       minimapCtx.fillStyle = "#d5d0c4";
       minimapCtx.fillRect(ox + blk.x * s, oy + blk.y * s, blk.w * s, blk.h * s);
+    }
+
+    for (const pk of PARKS) {
+      minimapCtx.fillStyle = "#529e5e";
+      minimapCtx.fillRect(ox + (pk.x + 0.8) * s, oy + (pk.y + 0.8) * s, (pk.w - 1.6) * s, (pk.h - 1.6) * s);
     }
 
     for (const b of BUILDINGS) {
@@ -3090,20 +3163,20 @@
     c.fillRect(tx0 - 6, RM_TOWN.cy - 5, 12, 10);
     c.fillRect(tx0 + RM_TOWN.w - 6, RM_TOWN.cy - 5, 12, 10);
 
-    // 6 Cobblestone blocks + 6 iconic colored buildings (3x2)
+    // 8 Cobblestone blocks + 8 iconic colored buildings (4x2)
     const miniColors = [
-      ["#e54d42", "#2ec4b6", "#9b72ff"],
-      ["#f4b942", "#ff7a3d", "#4ea8de"],
+      ["#e54d42", "#57cc78", "#2ec4b6", "#9b72ff"],
+      ["#f4b942", "#ff7a3d", "#ec4899", "#4ea8de"],
     ];
-    const blkW = 24;
+    const blkW = 21;
     const blkH = 20;
-    const gapX = 6;
+    const gapX = 5;
     const gapY = 8;
-    const startBX = RM_TOWN.cx - (blkW * 3 + gapX * 2) / 2;
+    const startBX = RM_TOWN.cx - (blkW * 4 + gapX * 3) / 2;
     const startBY = RM_TOWN.cy - (blkH * 2 + gapY) / 2;
 
     for (let row = 0; row < 2; row++) {
-      for (let col = 0; col < 3; col++) {
+      for (let col = 0; col < 4; col++) {
         const bx = startBX + col * (blkW + gapX);
         const by = startBY + row * (blkH + gapY);
         c.fillStyle = "#dcd6c8";
@@ -3466,16 +3539,31 @@
 
     drawClickTarget(tilePx);
 
-    // 2. Clean 2.5D Depth-Sorted Layer: 6 Unified Pastel Buildings + Player + Sam, Dek, Nik
+    // 2. Clean 2.5D Depth-Sorted Layer: 7 Buildings + Park Props + Player + Sam, Dek, Nik
     const drawables = [
       ...BUILDINGS.map((b) => ({ kind: "building", sortY: (b.y + b.h) * TILE_SIZE - 4, item: b })),
+      ...PROPS.map((p) => ({ kind: "prop", sortY: (p.y + 0.95) * TILE_SIZE, item: p })),
       { kind: "player", sortY: player.py + TILE_SIZE, item: player },
       ...npcs.map((n) => ({ kind: "npc", sortY: n.py + TILE_SIZE, item: n })),
     ].sort((a, b) => a.sortY - b.sortY);
 
     for (const entry of drawables) {
       if (entry.kind === "building") drawBuilding(entry.item, tilePx);
-      else if (entry.kind === "player") drawCharacter(entry.item, tilePx);
+      else if (entry.kind === "prop") {
+        const p = entry.item;
+        const im = p.kind === "tree" ? images.prop_tree : images.prop_bench;
+        if (im && im.complete && im.naturalWidth > 0) {
+          const scaleMul = p.kind === "tree" ? 1.48 : 0.95;
+          const dw = Math.round(tilePx * scaleMul);
+          const dh = Math.round(dw * (im.naturalHeight / im.naturalWidth));
+          const dx = Math.round((p.x + 0.5) * tilePx - dw / 2 - state.camX);
+          const dy = Math.round((p.y + 0.96) * tilePx - dh - state.camY);
+          ctx.save();
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(im, dx, dy, dw, dh);
+          ctx.restore();
+        }
+      } else if (entry.kind === "player") drawCharacter(entry.item, tilePx);
       else {
         const npcName = t(`npcs.${entry.item.id}.name`) || entry.item.id;
         drawCharacter(entry.item, tilePx, npcName, entry.item.accent);
@@ -3816,6 +3904,53 @@
     document.getElementById("modal-prev")?.addEventListener("click", () => stepBuilding(-1));
     document.getElementById("modal-next")?.addEventListener("click", () => stepBuilding(1));
 
+    const welcomeModal = document.getElementById("welcome-modal");
+    attachDialogFallbacks(welcomeModal);
+    welcomeModal?.addEventListener("close", () => {
+      try {
+        window.sessionStorage.setItem("abibabu-welcomed", "1");
+      } catch (_) {}
+    });
+
+    const openWelcomeModal = () => {
+      closeDialogue();
+      cancelAutoWalk();
+      keysHeld.clear();
+      player.path = [];
+      state.clickTarget = null;
+      if (welcomeModal && !welcomeModal.open) {
+        welcomeModal.removeAttribute("data-closing");
+        welcomeModal.showModal();
+        document.getElementById("welcome-enter-btn")?.focus();
+      }
+    };
+
+    document.getElementById("brand-trigger")?.addEventListener("click", () => {
+      sfxTalk();
+      openWelcomeModal();
+    });
+
+    document.getElementById("welcome-enter-btn")?.addEventListener("click", () => {
+      sfxTalk();
+      closeModalSmooth(welcomeModal);
+    });
+
+    document.getElementById("welcome-contact-btn")?.addEventListener("click", () => {
+      teleportPlayerToBuildingFront("contact");
+      snapCameraToPlayer();
+      openBuildingModal("contact");
+    });
+
+    welcomeModal?.addEventListener("click", (e) => {
+      const bBtn = e.target.closest("[data-welcome-building]");
+      if (!bBtn) return;
+      const bId = bBtn.getAttribute("data-welcome-building");
+      if (!bId) return;
+      teleportPlayerToBuildingFront(bId);
+      snapCameraToPlayer();
+      openBuildingModal(bId, 0);
+    });
+
     document.getElementById("dialogue-next")?.addEventListener("click", advanceDialogue);
     document.getElementById("dialogue-close")?.addEventListener("click", closeDialogue);
 
@@ -3881,7 +4016,18 @@
     applyUrlHashRoute(false);
     window.addEventListener("hashchange", () => applyUrlHashRoute(true));
 
-    canvas.focus({ preventScroll: true });
+    let alreadyWelcomed = false;
+    try {
+      alreadyWelcomed = window.sessionStorage.getItem("abibabu-welcomed") === "1";
+    } catch (_) {}
+    const bModal = document.getElementById("building-modal");
+    const wModal = document.getElementById("welcome-modal");
+    if (!alreadyWelcomed && !bModal?.open && wModal && !wModal.open) {
+      wModal.showModal();
+      document.getElementById("welcome-enter-btn")?.focus();
+    } else {
+      canvas.focus({ preventScroll: true });
+    }
     window.requestAnimationFrame(frame);
   }
 

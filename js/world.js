@@ -1,8 +1,8 @@
 /* ==========================================================================
    ABIBABU World — Modern R&D City Framed by Ukrainian Golden Wheat Fields
-   Supports two responsive orientations of the exact same 6-building city:
-   - Landscape (desktop / wide screens): 3x2 blocks (37x24), left & right exits
-   - Portrait  (mobile / tall screens):  2x3 blocks (26x34, rotated 90° CW),
+   Supports two responsive orientations of the exact same 8-building city:
+   - Landscape (desktop / wide screens): 4x2 blocks (46x24), left & right exits
+   - Portrait  (mobile / tall screens):  2x4 blocks (26x42, rotated 90° CW),
                                          top & bottom exits while keeping all
                                          buildings, signs, and characters upright.
    ========================================================================== */
@@ -14,7 +14,7 @@ window.ABIBABU_WORLD = window.ABIBABU_WORLD || {};
 
   const TILE_SIZE = 32;
 
-  // Shared thematic metadata for the 6 HD buildings (position is supplied per orientation)
+  // Shared thematic metadata for the 8 HD buildings (position is supplied per orientation)
   const BUILDING_DEFS = {
     sto: {
       id: "sto",
@@ -37,6 +37,29 @@ window.ABIBABU_WORLD = window.ABIBABU_WORLD || {};
         glow: "#ff5c45",
         accent: "#e54d42",
         text: "#f7efe4",
+      },
+    },
+    crm: {
+      id: "crm",
+      fx: "crm",
+      icon: "flow",
+      sprite: "./assets/buildings/crm.png",
+      w: 5,
+      h: 3,
+      visualWidthTiles: 5.75,
+      color: "#57cc78",
+      sign: {
+        lines: ["CRM & AUTOMATION"],
+        iconSprite: "./assets/buildings/icons/crm-icon.png",
+        iconOverflow: 0.9,
+        rx: 64 / 320,
+        ry: 107 / 300,
+        rw: 192 / 320,
+        rh: 34 / 300,
+        bg: "#141e25",
+        glow: "#6ee794",
+        accent: "#57cc78",
+        text: "#ecfdf3",
       },
     },
     ems: {
@@ -131,6 +154,29 @@ window.ABIBABU_WORLD = window.ABIBABU_WORLD || {};
         text: "#f9efe4",
       },
     },
+    web: {
+      id: "web",
+      fx: "web",
+      icon: "shop",
+      sprite: "./assets/buildings/web.png",
+      w: 5,
+      h: 3,
+      visualWidthTiles: 5.75,
+      color: "#ec4899",
+      sign: {
+        lines: ["WEB & E-COMMERCE"],
+        iconSprite: "./assets/buildings/icons/web-icon.png",
+        iconOverflow: 0.9,
+        rx: 69 / 320,
+        ry: 171 / 312,
+        rw: 182 / 320,
+        rh: 32 / 312,
+        bg: "#161826",
+        glow: "#f472b6",
+        accent: "#ec4899",
+        text: "#fdf2f8",
+      },
+    },
     contact: {
       id: "contact",
       fx: "signal",
@@ -179,10 +225,33 @@ window.ABIBABU_WORLD = window.ABIBABU_WORLD || {};
     }
 
     const BLOCKS = BLOCK_SLOTS.map(({ x, y }) => ({ x, y, w: 7, h: 6 }));
+    const PARKS = BLOCK_SLOTS.filter((s) => s.isPark).map(({ x, y }) => ({ x, y, w: 7, h: 6 }));
+    const PROPS = [];
+
+    for (const p of PARKS) {
+      const treeTiles = [
+        { x: p.x + 1, y: p.y + 1 },
+        { x: p.x + 5, y: p.y + 1 },
+        { x: p.x + 1, y: p.y + 4 },
+        { x: p.x + 5, y: p.y + 4 },
+      ];
+      for (const tt of treeTiles) {
+        PROPS.push({ kind: "tree", x: tt.x, y: tt.y });
+        solid[tt.y][tt.x] = true;
+      }
+      const benchTiles = [
+        { x: p.x + 2, y: p.y + 1 },
+        { x: p.x + 4, y: p.y + 1 },
+      ];
+      for (const bt of benchTiles) {
+        PROPS.push({ kind: "bench", x: bt.x, y: bt.y });
+        solid[bt.y][bt.x] = true;
+      }
+    }
 
     // Each building sits on a 7x6 block with a 5x3 footprint:
     // 1 walkable sidewalk row behind, 2 rows in front, 1 col on each side.
-    const BUILDINGS = BLOCK_SLOTS.map(({ id, x: bx, y: by }) => {
+    const BUILDINGS = BLOCK_SLOTS.filter((s) => !s.isPark).map(({ id, x: bx, y: by }) => {
       const def = BUILDING_DEFS[id];
       const x = bx + 1;
       const y = by + 1;
@@ -210,6 +279,8 @@ window.ABIBABU_WORLD = window.ABIBABU_WORLD || {};
       ROAD_BOUNDS,
       ROADS,
       BLOCKS,
+      PARKS,
+      PROPS,
       BG_BLOCKS: [],
       BG_BUILDINGS: [],
       BUILDINGS,
@@ -221,16 +292,16 @@ window.ABIBABU_WORLD = window.ABIBABU_WORLD || {};
   }
 
   // -------------------------------------------------------------------------
-  // 1. Landscape Layout (Desktop / Wide Screens) — 3x2 Blocks, Left & Right Exits
+  // 1. Landscape Layout (Desktop / Wide Screens) — 4x2 Blocks, Left & Right Exits
   // -------------------------------------------------------------------------
   const landscape = buildLayout({
     orientation: "landscape",
-    COLS: 37,
+    COLS: 46,
     ROWS: 24,
-    PLAY_BOUNDS: { minX: 3, maxX: 33, minY: 2, maxY: 21 },
-    ROAD_BOUNDS: { minX: 4, maxX: 32, minY: 3, maxY: 20 },
+    PLAY_BOUNDS: { minX: 3, maxX: 42, minY: 2, maxY: 21 },
+    ROAD_BOUNDS: { minX: 4, maxX: 41, minY: 3, maxY: 20 },
     ROADS: {
-      vertical: [4, 13, 22, 31],
+      vertical: [4, 13, 22, 31, 40],
       horizontal: [3, 11, 19],
       exitRows: [11], // Exits from the city to the left and right (y=11..12)
       exitCols: [],
@@ -238,54 +309,56 @@ window.ABIBABU_WORLD = window.ABIBABU_WORLD || {};
     BLOCK_SLOTS: [
       // North Row (y: 5..10)
       { id: "sto", x: 6, y: 5 },
-      { id: "ems", x: 15, y: 5 },
-      { id: "blockchain", x: 24, y: 5 },
+      { id: "crm", x: 15, y: 5 },
+      { id: "ems", x: 24, y: 5 },
+      { id: "blockchain", x: 33, y: 5 },
       // South Row (y: 13..18)
       { id: "postal", x: 6, y: 13 },
       { id: "workshop", x: 15, y: 13 },
-      { id: "contact", x: 24, y: 13 },
+      { id: "web", x: 24, y: 13 },
+      { id: "contact", x: 33, y: 13 },
     ],
     NPCS: [
       {
         id: "sam",
         charRow: 8,
         accent: "#e54d42",
-        startX: 12,
+        startX: 14,
         startY: 10,
-        bounds: { minX: 4, maxX: 21, minY: 3, maxY: 12 },
+        bounds: { minX: 4, maxX: 23, minY: 3, maxY: 12 },
       },
       {
         id: "dek",
         charRow: 9,
         accent: "#9b72ff",
-        startX: 24,
+        startX: 31,
         startY: 10,
-        bounds: { minX: 15, maxX: 32, minY: 3, maxY: 12 },
+        bounds: { minX: 22, maxX: 41, minY: 3, maxY: 12 },
       },
       {
         id: "nik",
         charRow: 10,
         accent: "#4ea8de",
-        startX: 18,
+        startX: 23,
         startY: 18,
-        bounds: { minX: 4, maxX: 32, minY: 12, maxY: 21 },
+        bounds: { minX: 4, maxX: 41, minY: 12, maxY: 21 },
       },
     ],
-    PLAYER_SPAWN: { x: 18, y: 11 },
+    PLAYER_SPAWN: { x: 22, y: 11 },
   });
 
   // -------------------------------------------------------------------------
-  // 2. Portrait Layout (Mobile / Tall Screens) — Rotated 90° CW: 2x3 Blocks, Up & Down Exits
+  // 2. Portrait Layout (Mobile / Tall Screens) — Rotated 90° CW: 2x4 Blocks, Up & Down Exits
   // -------------------------------------------------------------------------
   const portrait = buildLayout({
     orientation: "portrait",
     COLS: 26,
-    ROWS: 34,
-    PLAY_BOUNDS: { minX: 2, maxX: 23, minY: 3, maxY: 30 },
-    ROAD_BOUNDS: { minX: 3, maxX: 22, minY: 4, maxY: 29 },
+    ROWS: 42,
+    PLAY_BOUNDS: { minX: 2, maxX: 23, minY: 3, maxY: 38 },
+    ROAD_BOUNDS: { minX: 3, maxX: 22, minY: 4, maxY: 37 },
     ROADS: {
       vertical: [3, 12, 21],
-      horizontal: [4, 12, 20, 28],
+      horizontal: [4, 12, 20, 28, 36],
       exitRows: [],
       exitCols: [12], // Exits from the city UP and DOWN (x=12..13)
     },
@@ -293,12 +366,15 @@ window.ABIBABU_WORLD = window.ABIBABU_WORLD || {};
       // Row 1 (y: 6..11) — West: Postal, East: STO
       { id: "postal", x: 5, y: 6 },
       { id: "sto", x: 14, y: 6 },
-      // Row 2 (y: 14..19) — West: Workshop, East: EMS
+      // Row 2 (y: 14..19) — West: Workshop, East: CRM
       { id: "workshop", x: 5, y: 14 },
-      { id: "ems", x: 14, y: 14 },
-      // Row 3 (y: 22..27) — West: Contact, East: Blockchain
-      { id: "contact", x: 5, y: 22 },
-      { id: "blockchain", x: 14, y: 22 },
+      { id: "crm", x: 14, y: 14 },
+      // Row 3 (y: 22..27) — West: Web & E-Commerce, East: EMS
+      { id: "web", x: 5, y: 22 },
+      { id: "ems", x: 14, y: 22 },
+      // Row 4 (y: 30..35) — West: Contact, East: Blockchain
+      { id: "contact", x: 5, y: 30 },
+      { id: "blockchain", x: 14, y: 30 },
     ],
     NPCS: [
       {
@@ -306,7 +382,7 @@ window.ABIBABU_WORLD = window.ABIBABU_WORLD || {};
         charRow: 8,
         accent: "#e54d42",
         startX: 13,
-        startY: 11,
+        startY: 12,
         bounds: { minX: 12, maxX: 22, minY: 4, maxY: 21 },
       },
       {
@@ -314,19 +390,19 @@ window.ABIBABU_WORLD = window.ABIBABU_WORLD || {};
         charRow: 9,
         accent: "#9b72ff",
         startX: 13,
-        startY: 21,
-        bounds: { minX: 12, maxX: 22, minY: 12, maxY: 29 },
+        startY: 28,
+        bounds: { minX: 12, maxX: 22, minY: 20, maxY: 37 },
       },
       {
         id: "nik",
         charRow: 10,
         accent: "#4ea8de",
         startX: 11,
-        startY: 18,
-        bounds: { minX: 3, maxX: 13, minY: 4, maxY: 29 },
+        startY: 20,
+        bounds: { minX: 3, maxX: 13, minY: 4, maxY: 37 },
       },
     ],
-    PLAYER_SPAWN: { x: 12, y: 16 },
+    PLAYER_SPAWN: { x: 12, y: 20 },
   });
 
   window.ABIBABU_WORLD.LAYOUTS = { landscape, portrait };

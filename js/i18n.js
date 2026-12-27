@@ -12,6 +12,7 @@ window.ABIBABU_WORLD.I18N = {
         "Інтерактивний 2D RPG світ-портфоліо R&D команди ABIBABU. Досліджуйте місто, заходьте в будівлі проєктів (СТО, EMS, Blockchain, Пошта, Контакти) та спілкуйтеся з Sam, Dek і Nik.",
     },
     a11y: {
+      brandAbout: "Про компанію та інтерактивне портфоліо ABIBABU R&D",
       worldLabel: "Інтерактивна карта світу ABIBABU",
       canvasLabel:
         "Ігрова карта міста ABIBABU. Використовуйте стрілки для пересування та Enter для входу в будівлі.",
@@ -29,6 +30,7 @@ window.ABIBABU_WORLD.I18N = {
       helpToggle: "Керування та легенда",
     },
     hud: {
+      brandBadge: "ІТ & Hardware Портфоліо",
       moveTo: "Перейти до:",
       moveToPlaceholder: "Оберіть локацію…",
       move: "рух",
@@ -40,16 +42,47 @@ window.ABIBABU_WORLD.I18N = {
     zones: {
       square: "Центральна площа",
       sto: "Північно-західний квартал · СТО",
+      crm: "Північний центр · CRM та Автоматизація",
       ems: "Північний сектор · EMS",
       blockchain: "Східний квартал · Blockchain",
       postal: "Південно-західний сектор · Пошта",
       workshop: "Південний центр · Майстерня Hardware",
+      web: "Південний бульвар · Сайти та E-Commerce",
       contact: "Південно-східна площа · Контакти",
     },
     dialogue: {
       close: "Закрити [Esc]",
       next: "Далі",
       finish: "Готово",
+    },
+    welcome: {
+      tag: "R&D STUDIO · PORTFOLIO",
+      geo: "Україна · Південна Корея · Чехія · Італія · США",
+      title: "ABIBABU — інтерактивне місто-портфоліо наших розробок",
+      lead:
+        "Ми — міжнародна інженерна R&D-команда. Проєктуємо складні ERP та SaaS-платформи, AI-сервіси, блокчейн-протоколи, системи енергоменеджменту та власну електроніку. Кожна будівля в цьому місті — реальний напрямок із нашими впровадженими продуктами та скріншотами.",
+      gridHeading: "Швидкий перехід до проєктів (або прогуляйтесь містом самостійно):",
+      cards: {
+        stoTitle: "Авторозбірки та СТО",
+        stoDesc: "3 ERP / SaaS системи (UA, США/ЄС, СТО)",
+        crmTitle: "CRM та Автоматизація",
+        crmDesc: "3 системи (Ювелірна SaaS, Будівництво, Продажі)",
+        emsTitle: "Енергоменеджмент (EMS)",
+        emsDesc: "Smart City та IoT-моніторинг споруд",
+        bcTitle: "Blockchain & Web3",
+        bcDesc: "DeFi, смарт-контракти та мультичейн",
+        postalTitle: "Пошта та логістика",
+        postalDesc: "Автоматизація складів, WMS і трекінг",
+        hwTitle: "Майстерня Hardware",
+        hwDesc: "Електроніка, друковані плати та прилади",
+        webTitle: "Сайти та E-Commerce",
+        webDesc: "5 кейсів: магазини, лендінг, доставка, ЖК, букінг",
+        contactTitle: "Контакт-центр",
+        contactDesc: "Прямий зв'язок із нашою командою",
+      },
+      hint: "💡 Керуйте стрілками / WASD або просто клікайте мишкою по будівлях і персонажах",
+      contactBtn: "Зв'язатися",
+      enterBtn: "Увійти в місто →",
     },
     modal: {
       exit: "Вийти",
@@ -306,6 +339,208 @@ window.ABIBABU_WORLD.I18N = {
           },
         ],
       },
+      crm: {
+        short: "CRM",
+        nav: "CRM та Автоматизація",
+        sign: "CRM & AUTOMATION",
+        tag: "CRM · ERP · 3 СИСТЕМИ",
+        sector: "NORTH CENTER · (16, 8)",
+        emblem: "📊",
+        title: "CRM, ERP та Автоматизація бізнес-процесів",
+        subtitle: "3 реалізовані платформи: SaaS для ювелірних майстерень, ERP для будівництва та омніканальна CRM продажів і виробництва",
+        description: "",
+        projects: [
+          {
+            id: "jewelry-saas",
+            kicker: "01 · Хмарна SaaS-система",
+            tabTitle: "Ювелірна SaaS CRM",
+            title: "SaaS CRM-система для мереж та окремих ювелірних майстерень",
+            summary:
+              "Профільна хмарна SaaS-платформа з можливістю підключення різних ювелірних майстерень і філій. Автоматизує повний цикл ремонту та виготовлення прикрас: від приймання виробу з фіксацією проби/ваги, друку бірки й квитанції на термопринтері та розміщення у комірці сейфа — до сповіщень майстрів у Telegram-боті, перевірки якості, касового обліку й SMS клієнту про готовність.",
+            screens: [
+              {
+                src: "./assets/screens/crm/jewelry-1-kanban.png",
+                url: "jewelry-crm.cloud / dashboard / flow",
+                label: "1. Потік замовлень (Kanban)",
+                caption: "Головна панель майстерні: KPI зміни та 4 етапи потоку («Очікує», «В роботі» зі звітом майстра про витрату золота в грамах, «На перевірці», «Готово до видачі»).",
+              },
+              {
+                src: "./assets/screens/crm/jewelry-2-calendar.png",
+                url: "jewelry-crm.cloud / calendar / workload",
+                label: "2. Календар і навантаження майстрів",
+                caption: "Помісячне планування дедлайнів виготовлення, контроль прострочених замовлень і фільтрація завантаження по кожному ювеліру.",
+              },
+              {
+                src: "./assets/screens/crm/jewelry-3-order.png",
+                url: "jewelry-crm.cloud / orders / 261226-1",
+                label: "3. Картка замовлення та квитанція",
+                caption: "Картка виробу (проба металу, вага 8.49 г, комірка сейфа №22, види робіт із довідника), швидкий друк квитанції на термопринтері та видача з оплатою.",
+              },
+              {
+                src: "./assets/screens/crm/jewelry-4-vault.png",
+                url: "jewelry-crm.cloud / warehouse / safe-cells",
+                label: "4. Віртуальний склад (комірки сейфа)",
+                caption: "Інтерактивна матриця 96 комірок сейфа з кольоровою індикацією статусу замовлення — адміністратор знаходить потрібний виріб за секунди.",
+              },
+              {
+                src: "./assets/screens/crm/jewelry-5-cash.png",
+                url: "jewelry-crm.cloud / finance / cash-desk",
+                label: "5. Каса, інкасація та журнал оплат",
+                caption: "Прозорий фінансовий облік майстерні: баланс готівки в касі, безготівкові оплати, операції інкасації та повна історія транзакцій за період.",
+              },
+            ],
+            features: [
+              {
+                icon: "🏢",
+                title: "Мульти-майстерня (SaaS архітектура)",
+                text: "Підключення необмеженої кількості майстерень і точок прийому з ізольованими базами, сейфами, касами та гнучкими ролями (власник, приймальник, майстер).",
+              },
+              {
+                icon: "💍",
+                title: "Облік металів та віртуальний сейф",
+                text: "Точна фіксація проби й ваги виробу, звіт майстра про додане золото/срібло, прив'язка кожного замовлення до фізичної номерної комірки сейфа.",
+              },
+              {
+                icon: "🤖",
+                title: "Telegram-бот для сповіщень майстрів",
+                text: "Ювеліри миттєво отримують у Telegram нові призначені замовлення, коментарі щодо розміру/деталей, нагадування про дедлайни та повернення з перевірки.",
+              },
+              {
+                icon: "🖨️",
+                title: "Термопринтери, SMS клієнтам і каса",
+                text: "Друк номерних бірок і квитанцій в 1 клік, автоматичні SMS клієнтам при готовності замовлення та повний контроль готівки й інкасацій.",
+              },
+            ],
+            integrations: [
+              { name: "Термопринтери (квитанції та бірки)", key: true },
+              { name: "Telegram-бот для майстрів", key: true },
+              { name: "SMS-шлюз сповіщень клієнтів", key: true },
+              { name: "Multi-tenant SaaS (мережа філій)", key: true },
+              { name: "Каса, еквайринг та інкасація" },
+              { name: "Віртуальний сейф комірок" },
+            ],
+            metrics: [
+              { label: "Прийом замовлення і друк", value: "< 45 сек" },
+              { label: "Втрата чи плутанина виробів", value: "0% (комірки)" },
+              { label: "Прострочені ремонти", value: "-62% з ботом" },
+            ],
+          },
+          {
+            id: "construction-erp",
+            kicker: "02 · Будівництво та підряд",
+            tabTitle: "CRM для будівництва",
+            title: "CRM / ERP-система автоматизації будівельного бізнесу",
+            summary:
+              "Єдина система управління будівельними об'єктами, кошторисами та постачанням для забудовників і генпідрядників. Поєднує контроль бюджетів «План / Факт», графіки етапів робіт (Gantt), закупівлю будматеріалів та мобільні фотозвіти виконробів із GPS-підтвердженням прямо з будмайданчика.",
+            screens: [
+              {
+                src: "./assets/screens/crm/build-1-projects.jpg",
+                url: "buildflow-erp.io / projects / overview",
+                label: "1. Об'єкти, бюджети План/Факт і графік",
+                caption: "Панель керівника: активні будмайданчики, рентабельність і виконання бюджетів по об'єктах, діаграма Ганта етапів будівництва та черга погодження платежів.",
+              },
+              {
+                src: "./assets/screens/crm/build-2-supply.jpg",
+                url: "buildflow-erp.io / objects / BLD-204 / supply",
+                label: "2. Кошторис, постачання та фотозвіти виконробів",
+                caption: "Контроль закупівель і залишків матеріалів на об'єкті (арматура, бетон, кабель) та стрічка мобільних фотозвітів виконробів із геоміткою для приймання етапів.",
+              },
+            ],
+            features: [
+              {
+                icon: "📐",
+                title: "Кошториси та бюджет План / Факт",
+                text: "Живий контроль маржинальності кожного об'єкта й секції: система миттєво підсвічує перевитрати матеріалів або відхилення від кошторисної вартості.",
+              },
+              {
+                icon: "📲",
+                title: "Фотозвіти виконробів із GPS-міткою",
+                text: "Виконроби звітують про заливку бетону чи монтаж зі смартфона через Telegram/PWA; акти виконаних робіт і оплати бригадам відкриваються після приймання етапу.",
+              },
+              {
+                icon: "🧱",
+                title: "Постачання та приоб'єктні склади",
+                text: "Заявки з будмайданчика в 2 кліки, тендерне порівняння цін постачальників, контроль статусів доставки та списання матеріалів чітко за нормами.",
+              },
+              {
+                icon: "💳",
+                title: "Погодження оплат і субпідрядники",
+                text: "Багаторівневий акцепт рахунків керівником, облік договорів і взаєморозрахунків із бригадами та автоматичний обмін документами з BAS / 1С і банком.",
+              },
+            ],
+            integrations: [
+              { name: "Telegram-бот / PWA виконроба", key: true },
+              { name: "BAS / 1С та Клієнт-Банк API", key: true },
+              { name: "GPS-верифікація фотозвітів", key: true },
+              { name: "Вчасно / M.E.Doc (ЕДО)", key: true },
+              { name: "Імпорт кошторисів (АВК / Excel)" },
+              { name: "IP-телефонія відділу продажів" },
+            ],
+            metrics: [
+              { label: "Перевитрата будматеріалів", value: "-22% на об'єкті" },
+              { label: "Погодження закупівель", value: "у 4× швидше" },
+              { label: "Прозорість фінансів", value: "100% План/Факт" },
+            ],
+          },
+          {
+            id: "omnichannel-crm",
+            kicker: "03 · Продажі та виробництво",
+            tabTitle: "Омніканальна Trade CRM",
+            title: "Омніканальна CRM для торгівлі та виробництва на замовлення",
+            summary:
+              "Кастомна CRM для торговельно-виробничих компаній (меблі, декор, обладнання, D2C-бренди). Збирає звернення з Instagram Direct, Telegram, Viber, сайту й телефонії в єдине вікно менеджера, автоматизує виставлення рахунків, передачу індивідуального замовлення у виробничий цех та відправку Новою Поштою.",
+            screens: [
+              {
+                src: "./assets/screens/crm/omni-1-pipeline.jpg",
+                url: "omniflow-crm.ua / pipeline / orders",
+                label: "1. Воронка продажів та етапи виробництва",
+                caption: "Наскрізна Kanban-воронка від ліда з Instagram/Telegram та передплати Monobank до статусу виготовлення в цеху й генерації ТТН Нової Пошти.",
+              },
+              {
+                src: "./assets/screens/crm/omni-2-chats.jpg",
+                url: "omniflow-crm.ua / inbox / unified-chat",
+                label: "2. Єдиний чат месенджерів і оформлення в 1 клік",
+                caption: "Робоче місце менеджера: листування Instagram/Telegram/Viber + запис дзвінка Binotel і миттєве формування замовлення, фіскального чека й посилання на оплату.",
+              },
+            ],
+            features: [
+              {
+                icon: "💬",
+                title: "Єдиний Inbox усіх месенджерів і дзвінків",
+                text: "Повідомлення з Instagram Direct, Telegram, Viber і дзвінки IP-телефонії потрапляють в одну картку клієнта без втрачених діалогів та особистих телефонів.",
+              },
+              {
+                icon: "🏭",
+                title: "Зв'язка «Відділ продажів → Виробництво»",
+                text: "Після оплати замовлення зі специфікацією та розмірами автоматично передається в чергу цеху, а менеджер бачить живий прогрес виготовлення.",
+              },
+              {
+                icon: "⚡",
+                title: "Оплати, Checkbox ПРРО та Нова Пошта",
+                text: "Генерація платіжного посилання Monobank/LiqPay прямо в чаті, автоматична фіскалізація чека при зарахуванні коштів та друк ТТН Нової Пошти.",
+              },
+              {
+                icon: "📈",
+                title: "Контроль SLA менеджерів та наскрізний ROI",
+                text: "Таймер швидкості першої відповіді, авторозподіл лідів між змінами, AI-резюме розмов і аналітика прибутку за рекламними джерелами.",
+              },
+            ],
+            integrations: [
+              { name: "Instagram Direct / Telegram / Viber", key: true },
+              { name: "Monobank / LiqPay & Checkbox ПРРО", key: true },
+              { name: "Нова Пошта API (авто-ТТН)", key: true },
+              { name: "Binotel / Ringostat VoIP", key: true },
+              { name: "Хорошоп / WooCommerce / Сайт" },
+              { name: "AI-скрипти та аналіз дзвінків" },
+            ],
+            metrics: [
+              { label: "Швидкість першої відповіді", value: "45 сек (SLA)" },
+              { label: "Конверсія з чатів в оплату", value: "+34% продажів" },
+              { label: "Ручне оформлення ТТН/чеків", value: "-85% часу" },
+            ],
+          },
+        ],
+      },
       ems: {
         short: "EMS",
         nav: "Системи енергоменеджменту",
@@ -465,6 +700,304 @@ window.ABIBABU_WORLD.I18N = {
           { label: "Готовність до серії", value: "TRL 9" },
         ],
       },
+      web: {
+        short: "Web & Shop",
+        nav: "Сайти та E-Commerce",
+        sign: "WEB & E-COMMERCE",
+        tag: "WEB · E-COMMERCE · 5 ПРОЄКТІВ",
+        sector: "SOUTH AVENUE · (25, 20)",
+        emblem: "🛍️",
+        title: "Інтернет-магазини, Промо-Лендінги та Веб-сервіси",
+        subtitle: "5 різнопланових веб-проєктів: від fashion-ритейлу й dark-tech лендінгу до доставки їжі, порталу ЖК та онлайн-букінгу клініки",
+        description: "",
+        projects: [
+          {
+            id: "fashion-store",
+            kicker: "01 · Fashion E-Commerce",
+            tabTitle: "Магазин одягу & Lookbook",
+            title: "Інтернет-магазин дизайнерського одягу та аксесуарів (KULTURA)",
+            summary:
+              "Іміджевий D2C інтернет-магазин у журнальній мінімалістичній естетиці для українського бренду одягу з доставкою по Україні та Європі. Поєднує інтерактивний Lookbook («Купити весь образ» прямо з фото), AI-підбір розміру за параметрами фігури та миттєву оплату в 1 дотик через Apple Pay / MonoPay.",
+            screens: [
+              {
+                src: "./assets/screens/web/web-1a-fashion-hero.jpg",
+                url: "kultura-atelier.ua / collections / fw",
+                label: "1. Журнальна вітрина та Lookbook-піни",
+                caption: "Мінімалістичний editorial-дизайн із інтерактивними мітками товарів прямо на фото моделей, фільтрами капсул і перемикачем валют UAH / EUR.",
+              },
+              {
+                src: "./assets/screens/web/web-1b-fashion-checkout.jpg",
+                url: "kultura-atelier.ua / product / merino-coat",
+                label: "2. Підбір розміру та швидкий Checkout",
+                caption: "Картка товару з калькулятором розміру, супутніми речами образу та боковим кошиком зі швидкою оплатою MonoPay / Apple Pay і відділеннями Нової Пошти.",
+              },
+            ],
+            features: [
+              {
+                icon: "👗",
+                title: "Інтерактивний Shop-the-Look",
+                text: "Клікабельні hotspot-точки на студійних луках дозволяють додати в кошик окрему річ або весь зібраний стилістом образ зі знижкою.",
+              },
+              {
+                icon: "📏",
+                title: "Розумний підбір розміру без повернень",
+                text: "Віджет за зростом, вагою і типом посадки рекомендує точний розмір (XS–XL), знижуючи відсоток обмінів та повернень одягу.",
+              },
+              {
+                icon: "💳",
+                title: "Миттєвий Checkout за 15 секунд",
+                text: "Автокомпліт відділень і поштоматів Нової Пошти + експрес-оплата Apple Pay, Google Pay, MonoPay і Stripe для закордонних замовлень.",
+              },
+              {
+                icon: "🔄",
+                title: "Жива синхронізація зі складом і CRM",
+                text: "Автоматичний обмін залишками за розмірами/кольорами з 1С / KeyCRM, автофіскалізація Checkbox ПРРО та бонусна програма лояльності.",
+              },
+            ],
+            integrations: [
+              { name: "MonoPay / Apple Pay / Stripe", key: true },
+              { name: "Нова Пошта & DHL Express API", key: true },
+              { name: "KeyCRM / Склад та Checkbox", key: true },
+              { name: "AI Size Recommender", key: true },
+              { name: "Мультимовність і UAH / EUR / USD" },
+              { name: "Meta Pixel & GA4 Server-Side" },
+            ],
+            metrics: [
+              { label: "Швидкість Google PageSpeed", value: "98 / 100" },
+              { label: "Конверсія мобільного трафіку", value: "4.6% (+42%)" },
+              { label: "Повернення через розмір", value: "-35% обмінів" },
+            ],
+          },
+          {
+            id: "tech-landing",
+            kicker: "02 · Dark-Tech Лендінг",
+            tabTitle: "Промо зарядних станцій",
+            title: "Продуктовий техно-лендінг зарядних станцій із калькулятором (VOLTIX)",
+            summary:
+              "Конверсійний промо-лендінг у темному футуристичному стилі для лінійки портативних LiFePO4 зарядних станцій. Головна фішка — інтерактивний калькулятор автономності дому та миттєве оформлення «Оплати частинами» без переходу на сторонні сайти.",
+            screens: [
+              {
+                src: "./assets/screens/web/web-2a-tech-hero.jpg",
+                url: "voltix-power.ua / pro-2500",
+                label: "1. Dark-Tech 3D Hero та Bento-характеристики",
+                caption: "Контрастний технологічний перший екран із 3D-візуалізацією станції, підсвіткою портів і Bento-сіткою ключових переваг (2560 Вт·год, UPS 10 мс).",
+              },
+              {
+                src: "./assets/screens/web/web-2b-tech-calc.jpg",
+                url: "voltix-power.ua / #runtime-calculator",
+                label: "2. Калькулятор автономності та Оплата частинами",
+                caption: "Покупець обирає свої прилади (холодильник, котел, Starlink, ноутбук), бачить точний час автономної роботи й оформлює розстрочку Monobank / ПриватБанк.",
+              },
+            ],
+            features: [
+              {
+                icon: "🔋",
+                title: "Інтерактивний калькулятор автономності",
+                text: "Візуальний вибір побутових приладів автоматично рахує сумарне навантаження у Ватах, час роботи в годинах і підбирає оптимальну модель станції.",
+              },
+              {
+                icon: "🧊",
+                title: "3D-огляд портів та Bento-інфографіка",
+                text: "Складні технічні параметри (LiFePO4 4000+ циклів, чиста синусоїда, сонячні панелі) подані наочними картками, зрозумілими за 5 секунд.",
+              },
+              {
+                icon: "🏦",
+                title: "Оплата частинами на льоту",
+                text: "Пряма API-інтеграція кредитних лімітів Monobank та ПриватБанк: клієнт підтверджує покупку на 6–10 платежів прямо у додатку банку за 30 секунд.",
+              },
+              {
+                icon: "🚀",
+                title: "Миттєве завантаження під рекламний трафік",
+                text: "Надлегка архітектура без важких фреймворків забезпечує миттєве відкриття з реклами TikTok / Meta / Google Ads навіть при слабкому 4G.",
+              },
+            ],
+            integrations: [
+              { name: "Оплата частинами Mono / Приват", key: true },
+              { name: "Інтерактивний калькулятор Вт·год", key: true },
+              { name: "Вебхуки у CRM + Telegram-бот", key: true },
+              { name: "Нова Пошта (кур'єр / відділення)", key: true },
+              { name: "TikTok / Meta Conversion API" },
+              { name: "A/B тестування оферів" },
+            ],
+            metrics: [
+              { label: "Конверсія з платної реклами", value: "6.8% у заявку" },
+              { label: "Частка покупок у розстрочку", value: "54% замовлень" },
+              { label: "Час завантаження (LCP)", value: "0.7 сек" },
+            ],
+          },
+          {
+            id: "food-delivery",
+            kicker: "03 · Food E-Commerce",
+            tabTitle: "Доставка їжі & Конструктор",
+            title: "Сервіс онлайн-замовлення та доставки їжі з конструктором страв (CRUST & FIRE)",
+            summary:
+              "Яскравий і «апетитний» веб-додаток (PWA) для мережі крафтових бургерних і боул-барів, який дозволяє закладу отримувати замовлення напряму без 30% комісії агрегаторів. Має візуальний конструктор інгредієнтів, карту зон доставки з живим таймером і пряму інтеграцію з кухнею через Poster POS.",
+            screens: [
+              {
+                src: "./assets/screens/web/web-3a-food-menu.jpg",
+                url: "crustfire.delivery / menu",
+                label: "1. Меню, комбо-акції та живий таймер доставки",
+                caption: "Соковитий інтерфейс меню зі швидкими фільтрами гостроти/веган-опцій, таймером доставки (~28 хв) за адресою клієнта та плаваючим смарт-кошиком.",
+              },
+              {
+                src: "./assets/screens/web/web-3b-food-builder.jpg",
+                url: "crustfire.delivery / customize / smash-burger",
+                label: "2. Конструктор страви та карта зон доставки",
+                caption: "Додавання додаткового чеддеру, бекону чи халапеньйо з перерахунком КБЖВ і ціни в реальному часі + перевірка адреси по зеленій/жовтій зоні на карті.",
+              },
+            ],
+            features: [
+              {
+                icon: "🍔",
+                title: "Кастомний конструктор інгредієнтів і КБЖВ",
+                text: "Гість у 1 тап додає топінги або прибирає цибулю/соус, одразу бачить оновлену вагу, калорійність і ціну, а кухня отримує точний модифікатор у чеку.",
+              },
+              {
+                icon: "🗺️",
+                title: "Полігони зон доставки та динамічний ETA",
+                text: "Автовизначення вулиці на карті миттєво показує точний час прибуття кур'єра (25–45 хв) та суму до безкоштовної доставки у конкретний район.",
+              },
+              {
+                icon: "🧾",
+                title: "Пряма передача замовлення у Poster / iiko",
+                text: "Після оплати замовлення за 1 секунду друкується на термопринтері гарячого цеху без передзвонів оператора й ручного перебивання.",
+              },
+              {
+                icon: "🎁",
+                title: "Смарт-апсейл у кошику та бонусний кешбек",
+                text: "Алгоритм пропонує соус, картоплю та напій до бургера (+22% до середнього чека) та нараховує 7% кешбеку за номером телефону в SMS/Telegram.",
+              },
+            ],
+            integrations: [
+              { name: "Poster POS / Склад і Кухня", key: true },
+              { name: "Google Maps Полігони доставки", key: true },
+              { name: "Apple Pay / Google Pay / MonoPay", key: true },
+              { name: "Uklon Delivery / Кур'єрський додаток", key: true },
+              { name: "SMS / Telegram статус кур'єра" },
+              { name: "PWA-іконка на екран смартфона" },
+            ],
+            metrics: [
+              { label: "Економія на комісії агрегаторів", value: "0% (замість 30%)" },
+              { label: "Середній чек зі смарт-апсейлом", value: "+23% до замовлення" },
+              { label: "Повторні замовлення без дзвінка", value: "68% клієнтів" },
+            ],
+          },
+          {
+            id: "real-estate",
+            kicker: "04 · Нерухомість & ЖК",
+            tabTitle: "Портал ЖК з вибором квартир",
+            title: "Інтерактивний сайт житлового комплексу з шахівкою фасаду (ЖК GREEN HORIZON)",
+            summary:
+              "Преміальний архітектурний веб-портал для девелопера житлової нерухомості. Замість статичних PDF-прайсів покупець обирає секцію та поверх прямо на інтерактивному 3D-рендері фасаду будинку, переглядає вільні планування, рахує платіж за програмою «єОселя» і бронює перегляд.",
+            screens: [
+              {
+                src: "./assets/screens/web/web-4a-estate-facade.jpg",
+                url: "green-horizon.city / choose-floor",
+                label: "1. Інтерактивний вибір поверху на фасаді ЖК",
+                caption: "При наведенні курсора на секцію та поверх будинку підсвічується контур поверху і спливає картка з кількістю вільних 1-, 2- та 3-кімнатних квартир.",
+              },
+              {
+                src: "./assets/screens/web/web-4b-estate-plan.jpg",
+                url: "green-horizon.city / apartments / 2A-704",
+                label: "2. Планування квартири та калькулятор єОселя",
+                caption: "Детальна картка планування з інсоляцією за сторонами світу, онлайн-розрахунком першого внеску та щомісячного платежу і записом до відділу продажів.",
+              },
+            ],
+            features: [
+              {
+                icon: "🏢",
+                title: "Інтерактивний SVG-генплан та фасад",
+                text: "Живе підсвічування черг будівництва, секцій і поверхів на рендері комплексу з синхронізацією статусів квартир («Вільно», «Бронь», «Продано») із CRM.",
+              },
+              {
+                icon: "🛋️",
+                title: "Розумний підбір планувань за параметрами",
+                text: "Миттєва фільтрація за площею, бюджетом, поверхом, наявністю тераси чи гардеробної та генерація брендованої PDF-презентації квартири в 1 клік.",
+              },
+              {
+                icon: "🧮",
+                title: "Калькулятор розтермінування та «єОселя»",
+                text: "Прозорий розрахунок графіка платежів від забудовника або державної іпотеки 3% / 7% підвищує кількість цільових звернень у відділ продажів.",
+              },
+              {
+                icon: "🏗️",
+                title: "Щомісячна динаміка будівництва та панорами",
+                text: "Таймлайн готовності кожної секції у відсотках із фото/відеозвітами з дрона та інтерактивною картою інфраструктури району.",
+              },
+            ],
+            integrations: [
+              { name: "Синхронізація шахівки з CRM", key: true },
+              { name: "Інтерактивний SVG-фасад 3D", key: true },
+              { name: "Автогенерація PDF-паспорта квартири", key: true },
+              { name: "Калькулятор єОселя / Розстрочка", key: true },
+              { name: "Binotel Call-Tracking & Аналітика" },
+              { name: "360° Віртуальний тур шоурумом" },
+            ],
+            metrics: [
+              { label: "Час користувача на сайті", value: "4 хв 50 сек" },
+              { label: "Цільові заявки у відділ продажів", value: "+51% конверсія" },
+              { label: "Актуальність цін і броней", value: "Real-time з CRM" },
+            ],
+          },
+          {
+            id: "clinic-booking",
+            kicker: "05 · Медицина & Букінг",
+            tabTitle: "Сайт клініки з онлайн-записом",
+            title: "Веб-сайт сучасної стоматологічної клініки з онлайн-розкладом лікарів (LUMEN)",
+            summary:
+              "Світлий, чистий корпоративний сайт медичного центру зі швейцарською типографікою та акцентом на довіру пацієнта. Включає покроковий онлайн-запис на вільні вікна лікарів у реальному часі, інтерактивне порівняння робіт «До / Після» та прозорий калькулятор вартості лікування.",
+            screens: [
+              {
+                src: "./assets/screens/web/web-5a-clinic-hero.jpg",
+                url: "lumen-dental.clinic / services",
+                label: "1. Головна сторінка, напрямки та слайдер До/Після",
+                caption: "Повітряний медичний дизайн із живими портретами лікарів, рейтингом Google Reviews 4.9★ та інтерактивним порівнянням результатів естетичної реставрації.",
+              },
+              {
+                src: "./assets/screens/web/web-5b-clinic-booking.jpg",
+                url: "lumen-dental.clinic / booking",
+                label: "2. Онлайн-запис на вільний час лікаря та прайс",
+                caption: "Віджет миттєвого запису, підключений до медичної системи клініки: пацієнт обирає спеціаліста, бачить вільні слоти на тиждень і отримує підтвердження у Viber/Telegram.",
+              },
+            ],
+            features: [
+              {
+                icon: "📅",
+                title: "Реальний розклад лікарів (24/7 онлайн-букінг)",
+                text: "Пацієнт записується на точний вільний час навіть о 23:00 без дзвінка в реєстратуру — бронь одразу блокує слот у медичній інформаційній системі.",
+              },
+              {
+                icon: "✨",
+                title: "Інтерактивні кейси «До / Після» та відеовідгуки",
+                text: "Тактильний слайдер реальних клінічних робіт із описом термінів і лікаря знімає страх пацієнта та продає високовартісні плани лікування.",
+              },
+              {
+                icon: "🦷",
+                title: "Зрозумілий прайс-навігатор послуг",
+                text: "Структурований каталог процедур без «прихованих зірочок» із можливістю порахувати орієнтовний бюджет імплантації чи вінірів під ключ.",
+              },
+              {
+                icon: "🔔",
+                title: "Автонагадування пацієнтам та Local SEO",
+                text: "Автоматичне підтвердження візиту у Viber / Telegram / SMS за 24 години до прийому + мікророзмітка Schema.org для ТОП-видачі в Google по районах міста.",
+              },
+            ],
+            integrations: [
+              { name: "Cliniccards / Мед. CRM API (слоти)", key: true },
+              { name: "Viber / Telegram / SMS нагадування", key: true },
+              { name: "Google Reviews Live Widget (4.9★)", key: true },
+              { name: "Local SEO & Medical Schema.org", key: true },
+              { name: "IP-телефонія рецепції" },
+              { name: "Оплата депозиту Apple / Google Pay" },
+            ],
+            metrics: [
+              { label: "Частка онлайн-записів без дзвінка", value: "61% первинних" },
+              { label: "Неявки пацієнтів (No-Show)", value: "-48% з нагадуванням" },
+              { label: "Органічний трафік із Google", value: "×2.7 за 4 міс." },
+            ],
+          },
+        ],
+      },
       contact: {
         short: "Контакти",
         nav: "Контакт-центр",
@@ -520,6 +1053,7 @@ window.ABIBABU_WORLD.I18N = {
         "Interactive 2D Pokémon-style portfolio world of ABIBABU R&D. Walk around town, enter project buildings (Auto Dismantling, EMS, Blockchain, Postal Logistics, Contacts), and chat with Sam, Dek, and Nik.",
     },
     a11y: {
+      brandAbout: "About ABIBABU R&D interactive portfolio",
       worldLabel: "Interactive ABIBABU World Map",
       canvasLabel:
         "ABIBABU interactive town map. Use arrow keys to move and Enter to enter buildings.",
@@ -537,6 +1071,7 @@ window.ABIBABU_WORLD.I18N = {
       helpToggle: "Controls and world guide",
     },
     hud: {
+      brandBadge: "IT & Hardware Portfolio",
       moveTo: "Move to:",
       moveToPlaceholder: "Choose destination…",
       move: "move",
@@ -548,16 +1083,47 @@ window.ABIBABU_WORLD.I18N = {
     zones: {
       square: "Central Square",
       sto: "Northwest District · Auto Hub",
+      crm: "North Center · CRM & Automation",
       ems: "North Sector · EMS HQ",
       blockchain: "East District · Blockchain Lab",
       postal: "Southwest Sector · Postal Hub",
       workshop: "South Center · Hardware Workshop",
+      web: "South Avenue · Web & E-Commerce",
       contact: "Southeast Plaza · Contact Center",
     },
     dialogue: {
       close: "Close [Esc]",
       next: "Next",
       finish: "Done",
+    },
+    welcome: {
+      tag: "R&D STUDIO · PORTFOLIO",
+      geo: "Ukraine · South Korea · Czechia · Italy · USA",
+      title: "ABIBABU — Interactive R&D Portfolio of Our Engineering Work",
+      lead:
+        "We are an international R&D engineering studio building industrial ERP & SaaS platforms, AI pipelines, Web3 protocols, Smart City energy systems, and custom hardware. Every building in this town showcases real shipped products and interfaces.",
+      gridHeading: "Jump straight to a vertical (or explore the town freely):",
+      cards: {
+        stoTitle: "Auto Dismantling & Service",
+        stoDesc: "3 ERP / SaaS systems (UA, US/EU, DMS)",
+        crmTitle: "CRM & Business Automation",
+        crmDesc: "3 systems (Jewelry SaaS, Construction, Sales)",
+        emsTitle: "Energy Management (EMS)",
+        emsDesc: "Smart City & municipal IoT telemetry",
+        bcTitle: "Blockchain & Web3",
+        bcDesc: "DeFi, smart contracts & multichain",
+        postalTitle: "Postal & Warehouse WMS",
+        postalDesc: "Sorting hubs, automation & tracking",
+        hwTitle: "Hardware Workshop",
+        hwDesc: "Custom devices, PCBs & instrumentation",
+        webTitle: "Web & E-Commerce",
+        webDesc: "5 cases: fashion shop, tech landing, food, realty, clinic",
+        contactTitle: "Contact Center",
+        contactDesc: "Talk directly with our R&D team",
+      },
+      hint: "💡 Walk with Arrow Keys / WASD, or simply click any building or resident on the map",
+      contactBtn: "Contact Team",
+      enterBtn: "Explore Town →",
     },
     modal: {
       exit: "Exit",
@@ -814,6 +1380,208 @@ window.ABIBABU_WORLD.I18N = {
           },
         ],
       },
+      crm: {
+        short: "CRM",
+        nav: "CRM & Automation",
+        sign: "CRM & AUTOMATION",
+        tag: "CRM · ERP · 3 SYSTEMS",
+        sector: "NORTH CENTER · (16, 8)",
+        emblem: "📊",
+        title: "CRM, ERP & Business Process Automation",
+        subtitle: "3 shipped platforms: Multi-Workshop Jewelry SaaS, Construction ERP, and Omnichannel Sales & Manufacturing CRM",
+        description: "",
+        projects: [
+          {
+            id: "jewelry-saas",
+            kicker: "01 · Multi-Tenant SaaS",
+            tabTitle: "Jewelry Workshop SaaS",
+            title: "Cloud SaaS CRM for Jewelry Repair & Manufacturing Workshops",
+            summary:
+              "Multi-tenant SaaS platform connecting independent and multi-branch jewelry workshops. Covers the entire order lifecycle: precious metal alloy & gram-weight intake, thermal receipt & tag printing, numbered safe-vault cell tracking, instant Telegram bot alerts for jewelers, cash register collection, and automated customer SMS notifications.",
+            screens: [
+              {
+                src: "./assets/screens/crm/jewelry-1-kanban.png",
+                url: "jewelry-crm.cloud / dashboard / flow",
+                label: "1. Order Flow Kanban & Gram Reports",
+                caption: "Live workshop dashboard with shift KPIs and a 4-stage Kanban board ('Queued', 'In Progress' with added gold gram reporting, 'QC Check', 'Ready for Pickup').",
+              },
+              {
+                src: "./assets/screens/crm/jewelry-2-calendar.png",
+                url: "jewelry-crm.cloud / calendar / workload",
+                label: "2. Production Calendar & Master Load",
+                caption: "Monthly production deadline planner with overdue order alerts, per-jeweler workload filtering, and daily schedule view.",
+              },
+              {
+                src: "./assets/screens/crm/jewelry-3-order.png",
+                url: "jewelry-crm.cloud / orders / 261226-1",
+                label: "3. Order Card, Safe Cell & Thermal Receipt",
+                caption: "Detailed order card tracking alloy fineness (925 silver, 8.49 g), safe cell #22, service catalog pricing, 1-click thermal receipt print, and checkout.",
+              },
+              {
+                src: "./assets/screens/crm/jewelry-4-vault.png",
+                url: "jewelry-crm.cloud / warehouse / safe-cells",
+                label: "4. Virtual Safe Vault (96 Cells)",
+                caption: "Visual 96-cell safe layout color-coded by live order status (78% occupied), eliminating misplaced items at customer pickup.",
+              },
+              {
+                src: "./assets/screens/crm/jewelry-5-cash.png",
+                url: "jewelry-crm.cloud / finance / cash-desk",
+                label: "5. Cash Desk, Collection & Ledger",
+                caption: "Real-time workshop cash balance, cash collection transfers to main account, and full cash/card transaction history.",
+              },
+            ],
+            features: [
+              {
+                icon: "🏢",
+                title: "Multi-Workshop SaaS Architecture",
+                text: "Onboards multiple jewelry workshops and branches with isolated safe vaults, cash desks, service catalogs, and role permissions.",
+              },
+              {
+                icon: "💍",
+                title: "Precious Metal Gram Control & Safe Cells",
+                text: "Records alloy fineness and weight at intake, logs added gold/silver grams per repair, and assigns every piece to a numbered vault cell.",
+              },
+              {
+                icon: "🤖",
+                title: "Telegram Bot for Jewelers",
+                text: "Craftsmen receive instant Telegram notifications for newly assigned repairs, sizing notes, approaching deadlines, and QC feedback.",
+              },
+              {
+                icon: "🖨️",
+                title: "Thermal Printers, Client SMS & Cash Desk",
+                text: "1-click printing of receipts and jewelry tags on thermal printers, automated pickup SMS alerts to clients, and strict cash collection tracking.",
+              },
+            ],
+            integrations: [
+              { name: "Thermal Printers (Receipts & Tags)", key: true },
+              { name: "Telegram Bot for Jewelers", key: true },
+              { name: "Customer SMS Gateway", key: true },
+              { name: "Multi-Workshop SaaS Engine", key: true },
+              { name: "Cash Register & Collection Ledger" },
+              { name: "Virtual Safe Cell Matrix" },
+            ],
+            metrics: [
+              { label: "Order Intake & Tag Print", value: "< 45 sec" },
+              { label: "Misplaced Items", value: "0% (vault cells)" },
+              { label: "Overdue Repairs", value: "-62% via bot" },
+            ],
+          },
+          {
+            id: "construction-erp",
+            kicker: "02 · Construction & Contracting",
+            tabTitle: "Construction ERP",
+            title: "CRM & ERP Platform for Construction Business Automation",
+            summary:
+              "End-to-end project, budget, and supply management platform for developers and general contractors. Unifies Plan-vs-Actual cost control, Gantt stage scheduling, material procurement, subcontractor billing, and GPS-verified mobile photo reports from site foremen.",
+            screens: [
+              {
+                src: "./assets/screens/crm/build-1-projects.jpg",
+                url: "buildflow-erp.io / projects / overview",
+                label: "1. Active Sites, Plan/Actual Budgets & Gantt",
+                caption: "Executive view tracking active sites, live Plan-vs-Actual spend and margin, stage Gantt timeline, and 1-click material/crew payment approvals.",
+              },
+              {
+                src: "./assets/screens/crm/build-2-supply.jpg",
+                url: "buildflow-erp.io / objects / BLD-204 / supply",
+                label: "2. Cost Estimate, Supply & Foreman Photo Reports",
+                caption: "Line-item material estimate & delivery tracking paired with GPS-stamped mobile photo reports from site foremen via Telegram/PWA.",
+              },
+            ],
+            features: [
+              {
+                icon: "📐",
+                title: "Live Plan-vs-Actual Cost & Margin Control",
+                text: "Tracks budgets across every building section and work stage in real time, flagging material overruns before margins erode.",
+              },
+              {
+                icon: "📲",
+                title: "GPS-Verified Foreman Photo Reports",
+                text: "Site foremen submit timestamped photo inspections via Telegram/PWA; milestone sign-off unlocks subcontractor stage payouts.",
+              },
+              {
+                icon: "🧱",
+                title: "Material Procurement & On-Site Inventory",
+                text: "2-click site requisitions, supplier bid comparison, delivery status tracking, and norm-based material write-offs.",
+              },
+              {
+                icon: "💳",
+                title: "Payment Approvals & Accounting Sync",
+                text: "Multi-step executive approval queue for invoices, crew contract ledgers, and automated two-way sync with accounting & banking APIs.",
+              },
+            ],
+            integrations: [
+              { name: "Foreman Telegram Bot / Mobile PWA", key: true },
+              { name: "ERP Accounting & Banking APIs", key: true },
+              { name: "GPS Photo Proof Verification", key: true },
+              { name: "Digital E-Document Signing", key: true },
+              { name: "Estimate Import (Excel / CAD)" },
+              { name: "Sales Dept VoIP Telephony" },
+            ],
+            metrics: [
+              { label: "Material Overruns", value: "-22% per site" },
+              { label: "Procurement Approval", value: "4× faster" },
+              { label: "Budget Visibility", value: "100% Plan/Actual" },
+            ],
+          },
+          {
+            id: "omnichannel-crm",
+            kicker: "03 · Sales & Custom Production",
+            tabTitle: "Omnichannel Trade CRM",
+            title: "Omnichannel Sales, Messenger & Custom Manufacturing CRM",
+            summary:
+              "Bespoke CRM built for retail and made-to-order manufacturing brands (furniture, lighting, equipment, D2C). Consolidates Instagram Direct, Telegram, Viber, website leads, and VoIP calls into a single workspace with 1-click invoicing, workshop production handoff, fiscal receipts, and automated shipping waybills.",
+            screens: [
+              {
+                src: "./assets/screens/crm/omni-1-pipeline.jpg",
+                url: "omniflow-crm.ua / pipeline / orders",
+                label: "1. Omnichannel Sales & Production Pipeline",
+                caption: "Kanban pipeline tracking deals from Instagram/Telegram inquiry and payment link to live workshop production stages and Nova Poshta dispatch.",
+              },
+              {
+                src: "./assets/screens/crm/omni-2-chats.jpg",
+                url: "omniflow-crm.ua / inbox / unified-chat",
+                label: "2. Unified Messenger Inbox & 1-Click Checkout",
+                caption: "3-pane sales workspace combining Instagram/Telegram/Viber chats, VoIP call recordings, live order builder, payment link generation, and waybill creation.",
+              },
+            ],
+            features: [
+              {
+                icon: "💬",
+                title: "Unified Messenger & VoIP Inbox",
+                text: "Routes Instagram Direct, Telegram, Viber chats, and VoIP calls into one client card — zero lost DMs or unmanaged personal phones.",
+              },
+              {
+                icon: "🏭",
+                title: "Seamless Sales-to-Workshop Handoff",
+                text: "Once prepayment clears, custom specs push straight to the production queue while sales reps track live assembly progress.",
+              },
+              {
+                icon: "⚡",
+                title: "1-Click Payment Links, Fiscal & Waybills",
+                text: "Generates payment links inside the chat, auto-issues fiscal receipts upon payment webhook, and prints carrier shipping labels.",
+              },
+              {
+                icon: "📈",
+                title: "SLA Response Timers & Full-Funnel ROI",
+                text: "Tracks first-reply SLA under 60 seconds, auto-assigns leads across shifts, summarizes calls with AI, and attributes revenue by channel.",
+              },
+            ],
+            integrations: [
+              { name: "Instagram Direct / Telegram / Viber", key: true },
+              { name: "Monobank / LiqPay & Checkbox Fiscal", key: true },
+              { name: "Nova Poshta Shipping API", key: true },
+              { name: "Binotel / Ringostat VoIP", key: true },
+              { name: "Horoshop / WooCommerce / Webhooks" },
+              { name: "AI Call Summary & Lead Scoring" },
+            ],
+            metrics: [
+              { label: "First-Reply SLA", value: "45 sec avg" },
+              { label: "Chat-to-Paid Conversion", value: "+34% lift" },
+              { label: "Order & Waybill Admin", value: "-85% manual time" },
+            ],
+          },
+        ],
+      },
       ems: {
         short: "EMS",
         nav: "Energy Management Systems",
@@ -971,6 +1739,304 @@ window.ABIBABU_WORLD.I18N = {
           { label: "Hardware Systems", value: "40+" },
           { label: "Machining Precision", value: "±0.01 mm" },
           { label: "Production Maturity", value: "TRL 9" },
+        ],
+      },
+      web: {
+        short: "Web & Shop",
+        nav: "Web & E-Commerce",
+        sign: "WEB & E-COMMERCE",
+        tag: "WEB · E-COMMERCE · 5 PROJECTS",
+        sector: "SOUTH AVENUE · (25, 20)",
+        emblem: "🛍️",
+        title: "Online Stores, Promo Landings & Interactive Web Portals",
+        subtitle: "5 distinct web products — from editorial fashion e-commerce and dark-tech hardware landings to food delivery, real estate, and medical booking",
+        description: "",
+        projects: [
+          {
+            id: "fashion-store",
+            kicker: "01 · Fashion E-Commerce",
+            tabTitle: "Fashion Store & Lookbook",
+            title: "Editorial Designer Clothing & Accessories Storefront (KULTURA)",
+            summary:
+              "Minimalist editorial D2C online store crafted for a contemporary apparel brand shipping locally and internationally. Combines interactive Shop-the-Look photo hotspots, an AI body-fit size recommender, multi-currency pricing, and 1-tap Apple Pay / MonoPay / Stripe checkout.",
+            screens: [
+              {
+                src: "./assets/screens/web/web-1a-fashion-hero.jpg",
+                url: "kultura-atelier.ua / collections / fw",
+                label: "1. Editorial Storefront & Lookbook Hotspots",
+                caption: "Warm ivory editorial storefront featuring clickable outfit hotspots on studio photography, capsule filters, and UAH/EUR currency switching.",
+              },
+              {
+                src: "./assets/screens/web/web-1b-fashion-checkout.jpg",
+                url: "kultura-atelier.ua / product / merino-coat",
+                label: "2. AI Size Finder & Express Slide-Over Checkout",
+                caption: "Product detail page with smart size recommendation, complete-the-look cross-sell, and 15-second Apple Pay / MonoPay + Nova Poshta drawer.",
+              },
+            ],
+            features: [
+              {
+                icon: "👗",
+                title: "Interactive Shop-the-Look Hotspots",
+                text: "Clickable pins on editorial campaign photos let shoppers inspect individual garments or add an entire styled outfit to cart.",
+              },
+              {
+                icon: "📏",
+                title: "Smart Fit & Size Recommender",
+                text: "Height, weight, and fit-preference widget predicts the exact garment size (XS–XL), cutting size-related returns by a third.",
+              },
+              {
+                icon: "💳",
+                title: "15-Second Mobile Express Checkout",
+                text: "Instant parcel-locker autocomplete paired with 1-tap Apple Pay, Google Pay, MonoPay, and international Stripe checkout.",
+              },
+              {
+                icon: "🔄",
+                title: "Real-Time ERP Stock & Fiscal Sync",
+                text: "Live SKU/color/size inventory sync with warehouse CRM, automated fiscal receipts, and tiered customer loyalty rewards.",
+              },
+            ],
+            integrations: [
+              { name: "MonoPay / Apple Pay / Stripe", key: true },
+              { name: "Nova Poshta & DHL Express API", key: true },
+              { name: "KeyCRM / Stock & Checkbox Fiscal", key: true },
+              { name: "AI Size Recommender", key: true },
+              { name: "Multi-Currency (UAH / EUR / USD)" },
+              { name: "Server-Side Meta Pixel & GA4" },
+            ],
+            metrics: [
+              { label: "Google PageSpeed Score", value: "98 / 100" },
+              { label: "Mobile Checkout Conversion", value: "4.6% (+42%)" },
+              { label: "Size-Related Returns", value: "-35% exchanges" },
+            ],
+          },
+          {
+            id: "tech-landing",
+            kicker: "02 · Dark-Tech Promo",
+            tabTitle: "3D Hardware Landing",
+            title: "Dark-Tech Portable Power Station Landing & Calculator (VOLTIX)",
+            summary:
+              "High-converting futuristic product landing page for a line of LiFePO4 portable power stations. Features an interactive home appliance runtime calculator, bento hardware breakdown, and instant bank installment checkout directly on the page.",
+            screens: [
+              {
+                src: "./assets/screens/web/web-2a-tech-hero.jpg",
+                url: "voltix-power.ua / pro-2500",
+                label: "1. Dark-Tech 3D Hero & Bento Hardware Specs",
+                caption: "High-contrast obsidian & electric-cyan hero showcasing 3D hardware visualization and scannable Bento cards (2560 Wh LiFePO4, 10 ms UPS).",
+              },
+              {
+                src: "./assets/screens/web/web-2b-tech-calc.jpg",
+                url: "voltix-power.ua / #runtime-calculator",
+                label: "2. Interactive Home Runtime & Installment Widget",
+                caption: "Buyers toggle household appliances (fridge, Starlink, boiler, laptop) to calculate exact backup hours and approve 0% bank installments in 30 seconds.",
+              },
+            ],
+            features: [
+              {
+                icon: "🔋",
+                title: "Interactive Appliance Runtime Calculator",
+                text: "Toggling home devices dynamically sums wattage draw, calculates exact backup hours, and highlights the ideal station capacity.",
+              },
+              {
+                icon: "🧊",
+                title: "3D Port Showcase & Bento Engineering Grid",
+                text: "Translates dense electrical specs (4000+ LiFePO4 cycles, pure sine wave, MPPT solar input) into visual Bento cards readable in 5 seconds.",
+              },
+              {
+                icon: "🏦",
+                title: "Instant 0% Bank Installments API",
+                text: "Direct Monobank & PrivatBank installment API lets buyers split payments into 6–10 months inside their banking app in 30 seconds.",
+              },
+              {
+                icon: "🚀",
+                title: "Sub-Second Load for Paid Ad Traffic",
+                text: "Zero-bloat frontend delivers a 0.7s LCP on mobile 4G networks, maximizing ROAS across Meta, TikTok, and Google Shopping campaigns.",
+              },
+            ],
+            integrations: [
+              { name: "Monobank / PrivatBank Installments", key: true },
+              { name: "Interactive Wh Runtime Engine", key: true },
+              { name: "CRM Webhooks & Telegram Alerts", key: true },
+              { name: "Nova Poshta Courier & Branch API", key: true },
+              { name: "TikTok & Meta Conversion API" },
+              { name: "A/B Offer Split-Testing" },
+            ],
+            metrics: [
+              { label: "Paid Traffic Conversion", value: "6.8% lead/order" },
+              { label: "Orders via Installments", value: "54% of sales" },
+              { label: "Mobile Load Speed (LCP)", value: "0.7 sec" },
+            ],
+          },
+          {
+            id: "food-delivery",
+            kicker: "03 · Food E-Commerce",
+            tabTitle: "Food Delivery & Builder",
+            title: "Direct Restaurant Ordering & Custom Dish Builder PWA (CRUST & FIRE)",
+            summary:
+              "Mouth-watering direct food ordering web app (PWA) built for a craft burger & bowl chain to eliminate 30% third-party delivery marketplace commissions. Features a live ingredient & macro customizer, polygon delivery zone map with live ETA, and direct kitchen POS printing.",
+            screens: [
+              {
+                src: "./assets/screens/web/web-3a-food-menu.jpg",
+                url: "crustfire.delivery / menu",
+                label: "1. Vibrant Menu, Combos & Live Delivery Timer",
+                caption: "Smoky-dark & flame-orange storefront with dietary filters, live address-based ~28 min delivery ETA badge, and smart floating cart bar.",
+              },
+              {
+                src: "./assets/screens/web/web-3b-food-builder.jpg",
+                url: "crustfire.delivery / customize / smash-burger",
+                label: "2. Live Ingredient Customizer & Zone Map",
+                caption: "Visual topping customizer recalculating price and calories/macros in real time alongside polygon delivery zone pricing and 1-tap Apple Pay.",
+              },
+            ],
+            features: [
+              {
+                icon: "🍔",
+                title: "Visual Ingredient & Macro Customizer",
+                text: "Guests add extra cheddar/jalapeño or remove sauces in one tap with live price and calorie updates sent straight to kitchen tickets.",
+              },
+              {
+                icon: "🗺️",
+                title: "Polygon Delivery Zones & Live ETA",
+                text: "Map geocoding verifies street coverage, displays exact green/yellow zone ETA (25–45 min), and shows progress toward free delivery.",
+              },
+              {
+                icon: "🧾",
+                title: "Zero-Call Direct Kitchen POS Sync",
+                text: "Paid orders fire straight into Poster POS and print on kitchen thermal printers within 1 second — no call-center re-entry needed.",
+              },
+              {
+                icon: "🎁",
+                title: "Smart Cart Upsell & Phone Cashback",
+                text: "Recommends pairing fries, dips, and drinks (+23% average order value) while crediting 7% loyalty cashback tied to the guest's phone.",
+              },
+            ],
+            integrations: [
+              { name: "Poster POS Kitchen & Stock Sync", key: true },
+              { name: "Google Maps Delivery Polygons", key: true },
+              { name: "Apple Pay / Google Pay / MonoPay", key: true },
+              { name: "Courier Dispatch API", key: true },
+              { name: "Live SMS / Telegram Order Tracker" },
+              { name: "Installable Mobile PWA" },
+            ],
+            metrics: [
+              { label: "Aggregator Commission Saved", value: "0% (vs 30% fee)" },
+              { label: "Avg Order Value (Smart Upsell)", value: "+23% ticket size" },
+              { label: "Repeat Direct Orders", value: "68% retention" },
+            ],
+          },
+          {
+            id: "real-estate",
+            kicker: "04 · Real Estate Portal",
+            tabTitle: "3D Residential Portal",
+            title: "Interactive Residential Complex Portal & Facade Floor Picker (GREEN HORIZON)",
+            summary:
+              "Architectural web portal for a residential real estate developer. Replaces static PDF price sheets with an interactive 3D building facade where buyers hover over sections and floors to inspect live available apartments, explore sun-orientation floorplans, and calculate mortgage installments.",
+            screens: [
+              {
+                src: "./assets/screens/web/web-4a-estate-facade.jpg",
+                url: "green-horizon.city / choose-floor",
+                label: "1. Interactive 3D Facade & Floor Availability",
+                caption: "Hovering over any building section and floor highlights the architectural silhouette and displays real-time available 1-, 2-, and 3-bedroom units.",
+              },
+              {
+                src: "./assets/screens/web/web-4b-estate-plan.jpg",
+                url: "green-horizon.city / apartments / 2A-704",
+                label: "2. Apartment Floorplan & Mortgage Calculator",
+                caption: "Detailed apartment layout with compass sun-path, developer installment & state mortgage calculator, 1-click PDF brochure, and viewing booking.",
+              },
+            ],
+            features: [
+              {
+                icon: "🏢",
+                title: "Interactive SVG Masterplan & 3D Facade",
+                text: "Dynamic vector overlays highlight building phases, sections, and floors synced live with developer CRM availability ('Available', 'Reserved', 'Sold').",
+              },
+              {
+                icon: "🛋️",
+                title: "Parametric Floorplan Finder & PDF Spec",
+                text: "Instant filtering by square meters, floor, terrace, or budget with automatic generation of a branded PDF apartment passport.",
+              },
+              {
+                icon: "🧮",
+                title: "Installment & Mortgage Payment Calculator",
+                text: "Interactive down-payment and monthly schedule calculator pre-qualifies buyers and boosts qualified showroom bookings.",
+              },
+              {
+                icon: "🏗️",
+                title: "Construction Progress Timeline & 360° Tours",
+                text: "Section-by-section completion milestones with monthly drone photo galleries and interactive neighborhood walkability map.",
+              },
+            ],
+            integrations: [
+              { name: "Live Developer CRM Chessboard Sync", key: true },
+              { name: "Interactive 3D / SVG Facade Overlay", key: true },
+              { name: "On-the-Fly PDF Brochure Generator", key: true },
+              { name: "Mortgage & Installment Engine", key: true },
+              { name: "Dynamic Call-Tracking & Attribution" },
+              { name: "360° Virtual Showroom Tour" },
+            ],
+            metrics: [
+              { label: "Avg Session Engagement", value: "4 min 50 sec" },
+              { label: "Qualified Sales Dept Leads", value: "+51% conversion" },
+              { label: "Unit Pricing & Availability", value: "Real-time CRM" },
+            ],
+          },
+          {
+            id: "clinic-booking",
+            kicker: "05 · Medical & Booking",
+            tabTitle: "Clinic Site & Live Booking",
+            title: "Modern Dental Clinic Website with Real-Time Doctor Slot Booking (LUMEN)",
+            summary:
+              "Swiss-clean, reassuring healthcare portal designed around patient trust and frictionless self-booking. Integrates real-time doctor schedules from the clinic's medical system, interactive Before/After smile sliders, transparent treatment estimators, and automated Viber/Telegram reminders.",
+            screens: [
+              {
+                src: "./assets/screens/web/web-5a-clinic-hero.jpg",
+                url: "lumen-dental.clinic / services",
+                label: "1. Airy Medical Hero, Specialists & Before/After",
+                caption: "Bright Swiss-medical aesthetic featuring doctor profiles, verified Google 4.9★ patient reviews, and an interactive Before/After aesthetic slider.",
+              },
+              {
+                src: "./assets/screens/web/web-5b-clinic-booking.jpg",
+                url: "lumen-dental.clinic / booking",
+                label: "2. Live Doctor Calendar Booking & Transparent Pricing",
+                caption: "Step-by-step online appointment widget pulling live free slots from the clinic CRM with instant Viber/Telegram confirmation.",
+              },
+            ],
+            features: [
+              {
+                icon: "📅",
+                title: "24/7 Real-Time Doctor Slot Booking",
+                text: "Patients pick a specialist and lock in a real open time slot even late at night without calling reception — synced straight into the clinic schedule.",
+              },
+              {
+                icon: "✨",
+                title: "Tactile Before/After Clinical Case Gallery",
+                text: "Interactive comparison sliders paired with doctor commentary build patient trust for high-ticket implant and veneer treatments.",
+              },
+              {
+                icon: "🦷",
+                title: "Transparent Treatment Cost Navigator",
+                text: "Clear, jargon-free procedure pricing and turnkey package breakdowns eliminate price anxiety before the first consultation.",
+              },
+              {
+                icon: "🔔",
+                title: "Automated Reminders & Local Medical SEO",
+                text: "Automatic 24h Viber/Telegram/SMS visit confirmations slash no-shows while MedicalClinic Schema.org drives top local Google rankings.",
+              },
+            ],
+            integrations: [
+              { name: "Cliniccards / Medical CRM Live Slots", key: true },
+              { name: "Viber / Telegram / SMS Reminders", key: true },
+              { name: "Google Reviews Live Feed (4.9★)", key: true },
+              { name: "Local SEO & Medical Schema.org", key: true },
+              { name: "Reception VoIP Call Tracking" },
+              { name: "Apple / Google Pay Consultation Deposit" },
+            ],
+            metrics: [
+              { label: "Self-Booked New Patients", value: "61% online" },
+              { label: "Appointment No-Shows", value: "-48% via bot" },
+              { label: "Organic Local Search Traffic", value: "2.7× in 4 mos" },
+            ],
+          },
         ],
       },
       contact: {

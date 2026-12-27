@@ -21,6 +21,7 @@
   --accent-orange: #ff7a3d;
   --accent-blue: #4ea8de;
   --accent-green: #57cc78;
+  --accent-pink: #ec4899;
 
   --font-pixel: "Press Start 2P", ui-monospace, monospace;
   --font-ui: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
@@ -158,34 +159,68 @@ dd {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.45rem 0.85rem;
+  padding: 0.42rem 0.85rem;
+  text-align: start;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.hud-brand:hover {
+  background-color: rgba(24, 31, 46, 0.94);
+  border-color: rgba(244, 185, 66, 0.72);
 }
 
 .hud-brand__dot {
-  inline-size: 12px;
-  block-size: 12px;
+  inline-size: 11px;
+  block-size: 11px;
   background-color: var(--accent-green);
   border: 2px solid var(--ui-ink);
   flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(87, 204, 120, 0.6);
 }
 
 .hud-brand__text {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.22rem;
+}
+
+.hud-brand__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .hud-brand__title {
   font-family: var(--font-pixel);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
   line-height: 1.1;
+  color: #ffffff;
+}
+
+.hud-brand__badge {
+  padding: 0.12rem 0.42rem;
+  border-radius: 4px;
+  background-color: rgba(244, 185, 66, 0.16);
+  border: 1px solid rgba(244, 185, 66, 0.48);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #ffd670;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .hud-brand__badge {
+    display: none;
+  }
 }
 
 .hud-brand__zone {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--accent-amber);
+  font-size: 0.71rem;
+  color: var(--ui-muted);
   line-height: 1.1;
 }
 
@@ -375,6 +410,16 @@ dd {
 .move-nav__select option[data-accent="red"] .move-nav__dot,
 .move-nav__select:has(option[value="sto"]:checked) selectedcontent .move-nav__dot {
   background-color: var(--accent-red);
+}
+
+.move-nav__select option[data-accent="green"] .move-nav__dot,
+.move-nav__select:has(option[value="crm"]:checked) selectedcontent .move-nav__dot {
+  background-color: var(--accent-green);
+}
+
+.move-nav__select option[data-accent="pink"] .move-nav__dot,
+.move-nav__select:has(option[value="web"]:checked) selectedcontent .move-nav__dot {
+  background-color: var(--accent-pink);
 }
 
 .move-nav__select option[data-accent="teal"] .move-nav__dot,
@@ -1774,8 +1819,8 @@ dialog.rpg-modal--map {
 
 .case-top-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.45rem;
   padding: 0.32rem;
   background-color: #0e121b;
   border: 1.5px solid rgba(233, 228, 213, 0.2);
@@ -1928,17 +1973,19 @@ dialog.rpg-modal--map {
 
 .shot-stage {
   position: relative;
-  aspect-ratio: 16 / 9;
   background-color: #0f1420;
   overflow: hidden;
+  display: grid;
+  place-items: center;
 }
 
 .shot-stage__img {
   display: block;
   inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  object-position: top center;
+  block-size: auto;
+  max-block-size: 56dvh;
+  object-fit: contain;
+  object-position: center;
   cursor: zoom-in;
   transition: transform 220ms ease;
 }
@@ -2131,9 +2178,9 @@ dialog.rpg-modal--map {
 
 /* Fullscreen Image Zoom Lightbox */
 dialog.screen-lightbox {
-  inline-size: min(96vw, 1560px);
-  max-inline-size: 1560px;
-  max-block-size: 95dvh;
+  inline-size: min(97vw, 1740px);
+  max-inline-size: 1740px;
+  max-block-size: 96dvh;
   background-color: #0a0e16;
 }
 
@@ -2171,7 +2218,7 @@ dialog.screen-lightbox {
   display: block;
   inline-size: 100%;
   block-size: auto;
-  max-block-size: 74dvh;
+  max-block-size: 80dvh;
   object-fit: contain;
   margin-inline: auto;
 }
@@ -2274,4 +2321,187 @@ dialog.screen-lightbox {
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
+}
+
+/* ==========================================================================
+   Welcome Title Screen & Studio Business Card
+   ========================================================================== */
+
+dialog.welcome-modal {
+  inline-size: min(94vw, 1080px);
+  max-inline-size: 1080px;
+  max-block-size: 92dvh;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(244, 185, 66, 0.14), transparent 46%),
+    radial-gradient(circle at 90% 100%, rgba(78, 168, 222, 0.12), transparent 48%),
+    rgba(16, 21, 31, 0.96);
+  border: 1.5px solid rgba(244, 240, 230, 0.44);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.75);
+}
+
+dialog.welcome-modal[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgba(8, 12, 20, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.welcome-card {
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  display: grid;
+  gap: 1.2rem;
+}
+
+.welcome-card__topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.welcome-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.welcome-card__tag {
+  background-color: var(--accent-amber);
+  color: #151a24;
+}
+
+.welcome-card__geo {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ui-muted);
+}
+
+.welcome-card__hero {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.welcome-card__title {
+  font-family: var(--font-ui);
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.welcome-card__lead {
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: #dbe3f2;
+  max-inline-size: 54rem;
+}
+
+.welcome-card__section {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.welcome-card__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-amber);
+}
+
+.welcome-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+@media (max-width: 920px) {
+  .welcome-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .welcome-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.welcome-bldg {
+  --w-accent: var(--accent-amber);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.85rem;
+  text-align: start;
+  background-color: rgba(25, 33, 48, 0.88);
+  border: 1.5px solid rgba(233, 228, 213, 0.18);
+  border-inline-start: 3.5px solid var(--w-accent);
+  border-radius: 9px;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+
+.welcome-bldg:hover {
+  background-color: color-mix(in srgb, var(--w-accent) 18%, #1c2536);
+  border-color: var(--w-accent);
+  transform: translateY(-1px);
+}
+
+.welcome-bldg__icon {
+  inline-size: 2.2rem;
+  block-size: 2.2rem;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+}
+
+.welcome-bldg__copy {
+  display: grid;
+  gap: 0.15rem;
+  min-inline-size: 0;
+}
+
+.welcome-bldg__copy strong {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.welcome-bldg__copy span {
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: #b9c5da;
+}
+
+.welcome-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding-block-start: 0.95rem;
+  border-block-start: 1px solid rgba(233, 228, 213, 0.16);
+}
+
+.welcome-card__hint {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ui-muted);
+  line-height: 1.45;
+}
+
+.welcome-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-inline-start: auto;
+}
+
+.welcome-card__enter {
+  padding-inline: 1.25rem;
+  min-block-size: 2.55rem;
+  font-size: 0.82rem;
 }

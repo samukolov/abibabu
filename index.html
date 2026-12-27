@@ -41,13 +41,22 @@
          Top Floating HUD Bar
          =================================================================== -->
     <header class="hud-top">
-      <div class="hud-panel hud-brand">
+      <button
+        type="button"
+        id="brand-trigger"
+        class="hud-panel hud-brand"
+        aria-label="Про компанію та портфоліо ABIBABU R&D"
+        data-i18n-aria-label="a11y.brandAbout"
+      >
         <span class="hud-brand__dot" aria-hidden="true"></span>
-        <div class="hud-brand__text">
-          <h1 class="hud-brand__title">ABIBABU</h1>
+        <span class="hud-brand__text">
+          <span class="hud-brand__row">
+            <span class="hud-brand__title">ABIBABU R&amp;D</span>
+            <span class="hud-brand__badge" data-i18n="hud.brandBadge">ІТ &amp; Hardware Портфоліо</span>
+          </span>
           <span id="zone-indicator" class="hud-brand__zone" data-i18n="zones.square">Центральна площа</span>
-        </div>
-      </div>
+        </span>
+      </button>
 
       <nav class="hud-panel hud-quicknav" aria-label="Швидкий перехід до будівель" data-i18n-aria-label="a11y.quickNav">
         <label for="move-to-select" class="move-nav__label" data-i18n="hud.moveTo">Перейти до:</label>
@@ -57,10 +66,12 @@
           </button>
           <option value="" selected disabled hidden data-i18n="hud.moveToPlaceholder">Оберіть локацію…</option>
           <option value="sto" data-accent="red"><span class="move-nav__dot" aria-hidden="true"></span><span class="move-nav__text" data-i18n="buildings.sto.nav">Автомобільні сервіси</span></option>
+          <option value="crm" data-accent="green"><span class="move-nav__dot" aria-hidden="true"></span><span class="move-nav__text" data-i18n="buildings.crm.nav">CRM та Автоматизація</span></option>
           <option value="ems" data-accent="teal"><span class="move-nav__dot" aria-hidden="true"></span><span class="move-nav__text" data-i18n="buildings.ems.nav">Системи енергоменеджменту</span></option>
           <option value="blockchain" data-accent="purple"><span class="move-nav__dot" aria-hidden="true"></span><span class="move-nav__text" data-i18n="buildings.blockchain.nav">Blockchain</span></option>
           <option value="postal" data-accent="amber"><span class="move-nav__dot" aria-hidden="true"></span><span class="move-nav__text" data-i18n="buildings.postal.nav">Поштові сервіси</span></option>
           <option value="workshop" data-accent="orange"><span class="move-nav__dot" aria-hidden="true"></span><span class="move-nav__text" data-i18n="buildings.workshop.nav">Майстерня Hardware</span></option>
+          <option value="web" data-accent="pink"><span class="move-nav__dot" aria-hidden="true"></span><span class="move-nav__text" data-i18n="buildings.web.nav">Сайти та E-Commerce</span></option>
           <option value="contact" data-accent="blue"><span class="move-nav__dot" aria-hidden="true"></span><span class="move-nav__text" data-i18n="buildings.contact.nav">Контакт-центр</span></option>
         </select>
       </nav>
@@ -392,6 +403,118 @@
       <p class="help-credit" data-i18n="help.credit">
         Авторський 32-bit HD піксель-арт світ ABIBABU Town.
       </p>
+    </div>
+  </dialog>
+
+  <!-- =====================================================================
+       Welcome Title Screen & Studio Business Card (First Visit + Brand Click)
+       ===================================================================== -->
+  <dialog id="welcome-modal" class="rpg-modal welcome-modal" closedby="any" aria-labelledby="welcome-title">
+    <div class="welcome-card">
+      <div class="welcome-card__topbar">
+        <div class="welcome-card__badges">
+          <span class="rpg-tag welcome-card__tag" data-i18n="welcome.tag">R&amp;D STUDIO · PORTFOLIO</span>
+          <span class="welcome-card__geo" data-i18n="welcome.geo">Україна · Південна Корея · Чехія · Італія · США</span>
+        </div>
+        <div class="hud-panel lang-switch" role="group" aria-label="Вибір мови" data-i18n-aria-label="controls.langGroup">
+          <button type="button" class="lang-btn" data-lang="uk" aria-pressed="true" lang="uk">UK</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+      </div>
+
+      <div class="welcome-card__hero">
+        <h1 id="welcome-title" class="welcome-card__title" data-i18n="welcome.title">
+          ABIBABU — інтерактивне місто-портфоліо наших розробок
+        </h1>
+        <p class="welcome-card__lead" data-i18n="welcome.lead">
+          Ми — міжнародна інженерна R&amp;D-команда. Проєктуємо складні ERP та SaaS-платформи, AI-сервіси, блокчейн-рішення, системи енергоменеджменту та власну електроніку. Кожна будівля в цьому місті — реальний напрямок із нашими впровадженими продуктами та скріншотами.
+        </p>
+      </div>
+
+      <div class="welcome-card__section">
+        <span class="welcome-card__kicker" data-i18n="welcome.gridHeading">
+          Швидкий перехід до проєктів (або прогуляйтесь містом самостійно):
+        </span>
+        <div class="welcome-grid">
+          <button type="button" class="welcome-bldg" data-welcome-building="sto" style="--w-accent: var(--accent-red)">
+            <img src="./assets/buildings/icons/sto-icon.png" alt="" class="welcome-bldg__icon">
+            <span class="welcome-bldg__copy">
+              <strong data-i18n="welcome.cards.stoTitle">Авторозбірки та СТО</strong>
+              <span data-i18n="welcome.cards.stoDesc">3 ERP / SaaS системи (UA, США/ЄС, СТО)</span>
+            </span>
+          </button>
+
+          <button type="button" class="welcome-bldg" data-welcome-building="crm" style="--w-accent: var(--accent-green)">
+            <img src="./assets/buildings/icons/crm-icon.png" alt="" class="welcome-bldg__icon">
+            <span class="welcome-bldg__copy">
+              <strong data-i18n="welcome.cards.crmTitle">CRM та Автоматизація</strong>
+              <span data-i18n="welcome.cards.crmDesc">3 системи (Ювелірна SaaS, Будівництво, Продажі)</span>
+            </span>
+          </button>
+
+          <button type="button" class="welcome-bldg" data-welcome-building="ems" style="--w-accent: var(--accent-teal)">
+            <img src="./assets/buildings/icons/ems-icon.png" alt="" class="welcome-bldg__icon">
+            <span class="welcome-bldg__copy">
+              <strong data-i18n="welcome.cards.emsTitle">Енергоменеджмент (EMS)</strong>
+              <span data-i18n="welcome.cards.emsDesc">Smart City та IoT-моніторинг споруд</span>
+            </span>
+          </button>
+
+          <button type="button" class="welcome-bldg" data-welcome-building="blockchain" style="--w-accent: var(--accent-purple)">
+            <img src="./assets/buildings/icons/blockchain-icon.png" alt="" class="welcome-bldg__icon">
+            <span class="welcome-bldg__copy">
+              <strong data-i18n="welcome.cards.bcTitle">Blockchain &amp; Web3</strong>
+              <span data-i18n="welcome.cards.bcDesc">DeFi, смарт-контракти та мультичейн</span>
+            </span>
+          </button>
+
+          <button type="button" class="welcome-bldg" data-welcome-building="postal" style="--w-accent: var(--accent-amber)">
+            <img src="./assets/buildings/icons/postal-icon.png" alt="" class="welcome-bldg__icon">
+            <span class="welcome-bldg__copy">
+              <strong data-i18n="welcome.cards.postalTitle">Пошта та логістика</strong>
+              <span data-i18n="welcome.cards.postalDesc">Автоматизація складів, WMS і трекінг</span>
+            </span>
+          </button>
+
+          <button type="button" class="welcome-bldg" data-welcome-building="workshop" style="--w-accent: var(--accent-orange)">
+            <img src="./assets/buildings/icons/workshop-icon.png" alt="" class="welcome-bldg__icon">
+            <span class="welcome-bldg__copy">
+              <strong data-i18n="welcome.cards.hwTitle">Майстерня Hardware</strong>
+              <span data-i18n="welcome.cards.hwDesc">Електроніка, друковані плати та прилади</span>
+            </span>
+          </button>
+
+          <button type="button" class="welcome-bldg" data-welcome-building="web" style="--w-accent: var(--accent-pink)">
+            <img src="./assets/buildings/icons/web-icon.png" alt="" class="welcome-bldg__icon">
+            <span class="welcome-bldg__copy">
+              <strong data-i18n="welcome.cards.webTitle">Сайти та E-Commerce</strong>
+              <span data-i18n="welcome.cards.webDesc">5 проєктів: магазини, техно-лендінг, доставка, ЖК, клініка</span>
+            </span>
+          </button>
+
+          <button type="button" class="welcome-bldg" data-welcome-building="contact" style="--w-accent: var(--accent-blue)">
+            <img src="./assets/buildings/icons/contact-icon.png" alt="" class="welcome-bldg__icon">
+            <span class="welcome-bldg__copy">
+              <strong data-i18n="welcome.cards.contactTitle">Контакт-центр</strong>
+              <span data-i18n="welcome.cards.contactDesc">Прямий зв'язок із нашою командою</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <footer class="welcome-card__footer">
+        <span class="welcome-card__hint" data-i18n="welcome.hint">
+          💡 Керуйте стрілками / WASD або просто клікайте мишкою по будівлях і персонажах
+        </span>
+        <div class="welcome-card__actions">
+          <button type="button" id="welcome-contact-btn" class="pixel-btn pixel-btn--ghost" data-i18n="welcome.contactBtn">
+            Зв'язатися
+          </button>
+          <button type="button" id="welcome-enter-btn" class="pixel-btn pixel-btn--primary welcome-card__enter" data-i18n="welcome.enterBtn">
+            Увійти в місто →
+          </button>
+        </div>
+      </footer>
     </div>
   </dialog>
 </body>
