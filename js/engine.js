@@ -71,6 +71,10 @@
     autoWalkBuildingId: null,
     autoWalkRetryTimer: 0,
     activeBuildingId: null,
+    activeProjectIndex: 0,
+    activeScreenIndex: 0,
+    lightboxCaseId: null,
+    lastAutoDraft: "",
     activeDialogue: null,
     doorCooldown: 0,
     time: 0,
@@ -656,7 +660,9 @@
 
     updateZoneLabel();
     const bModal = document.getElementById("building-modal");
-    if (bModal?.open && state.activeBuildingId) populateBuildingModal(state.activeBuildingId);
+    if (bModal?.open && state.activeBuildingId) populateBuildingModal(state.activeBuildingId, true);
+    const lbModal = document.getElementById("screen-lightbox");
+    if (lbModal?.open) renderScreenLightbox();
     if (state.activeDialogue) renderDialogueBox(true);
     if (shouldAnnounce) announce(t("a11y.langSwitched"));
   }
@@ -814,7 +820,12 @@
     });
     dialog.addEventListener("close", () => {
       dialog.returnValue = "";
-      canvas.focus({ preventScroll: true });
+      const bModal = document.getElementById("building-modal");
+      if (dialog.id === "screen-lightbox" && bModal?.open) {
+        bModal.focus({ preventScroll: true });
+      } else {
+        canvas.focus({ preventScroll: true });
+      }
     });
 
     if (!("closedBy" in HTMLDialogElement.prototype)) {
@@ -836,42 +847,405 @@
     const bModal = document.getElementById("building-modal");
     const hModal = document.getElementById("help-modal");
     const rModal = document.getElementById("region-modal");
-    return Boolean(bModal?.open || hModal?.open || rModal?.open || state.activeDialogue);
+    const lbModal = document.getElementById("screen-lightbox");
+    return Boolean(bModal?.open || hModal?.open || rModal?.open || lbModal?.open || state.activeDialogue);
   }
 
   function escapeHtml(str) {
     return String(str).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
   }
 
-  function populateBuildingModal(buildingId) {
+  function syncUrlHash(nextHash) {
+    try {
+      const url = new URL(window.location.href);
+      url.hash = nextHash ? `#${nextHash}` : "";
+      window.history.replaceState({}, "", url.toString());
+    } catch (_) {}
+  }
+
+  function getCurrentCaseHash() {
+    if (!state.activeBuildingId) return "";
+    const data = t(`buildings.${state.activeBuildingId}`);
+    const proj = data?.projects?.[state.activeProjectIndex];
+    return proj?.id ? `${state.activeBuildingId}/${proj.id}` : state.activeBuildingId;
+  }
+
+  const preloadedScreens = new Set();
+  function preloadBuildingScreens(data) {
+    for (const p of data?.projects || []) {
+      for (const s of p?.screens || []) {
+        if (s.src && !preloadedScreens.has(s.src)) {
+          preloadedScreens.add(s.src);
+          const img = new Image();
+          img.src = s.src;
+        }
+      }
+    }
+  }
+
+  function getActiveProjectScreens() {
+    if (!state.activeBuildingId) return [];
+    const data = t(`buildings.${state.activeBuildingId}`);
+    const proj = data?.projects?.[state.activeProjectIndex];
+    return proj?.screens || [];
+  }
+
+  function renderScreenLightbox(animate = false) {
+    const lbModal = document.getElementById("screen-lightbox");
+    const screens = getActiveProjectScreens();
+    if (!lbModal || !screens.length) return;
+
+    const sIdx = Math.max(0, Math.min(screens.length - 1, state.activeScreenIndex));
+    state.activeScreenIndex = sIdx;
+    const cur = screens[sIdx];
+
+    const bMeta = BUILDINGS.find((b) => b.id === state.activeBuildingId);
+    if (bMeta) {
+      lbModal.style.setProperty("--b-accent", bMeta.color);
+    }
+    const badgeEl = document.getElementById("lightbox-badge");
+    if (badgeEl) {
+      badgeEl.textContent = `${sIdx + 1} / ${screens.length}`;
+      if (bMeta) badgeEl.style.backgroundColor = bMeta.color;
+    }
+
+    const titleEl = document.getElementById("lightbox-title");
+    if (titleEl) titleEl.textContent = cur.label || "";
+
+    const prevBtn = document.getElementById("lightbox-prev");
+    const nextBtn = document.getElementById("lightbox-next");
+    const hasMulti = screens.length > 1;
+    if (prevBtn) prevBtn.hidden = !hasMulti;
+    if (nextBtn) nextBtn.hidden = !hasMulti;
+
+    const tabsEl = document.getElementById("lightbox-tabs");
+    if (tabsEl) {
+      tabsEl.innerHTML = screens
+        .map(
+          (s, i) => `
+          <button
+            type="button"
+            class="shot-pill"
+            aria-selected="${i === sIdx}"
+            data-lb-screen-idx="${i}"
+          >${escapeHtml(s.label)}</button>`
+        )
+        .join("");
+    }
+
+    const thumbsEl = document.getElementById("lightbox-thumbs");
+    if (thumbsEl) {
+      thumbsEl.innerHTML = hasMulti
+        ? screens
+            .map(
+              (s, i) => `
+            <button
+              type="button"
+              class="lightbox-thumb"
+              aria-selected="${i === sIdx}"
+              aria-label="${escapeHtml(s.label)}"
+              data-lb-screen-idx="${i}"
+            >
+              <img src="${escapeHtml(s.src)}" alt="">
+            </button>`
+            )
+            .join("")
+        : "";
+    }
+
+    const imgEl = document.getElementById("lightbox-img");
+    if (imgEl) {
+      imgEl.src = cur.src;
+      imgEl.alt = cur.label || "";
+      if (animate) {
+        imgEl.classList.remove("is-switching");
+        void imgEl.offsetWidth;
+        imgEl.classList.add("is-switching");
+      }
+    }
+
+    const capEl = document.getElementById("lightbox-caption");
+    if (capEl) capEl.textContent = cur.caption || "";
+  }
+
+  function stepLightboxScreen(delta) {
+    const screens = getActiveProjectScreens();
+    if (screens.length < 2) return;
+    state.activeScreenIndex = (state.activeScreenIndex + delta + screens.length) % screens.length;
+    sfxTalk();
+    renderScreenLightbox(true);
+    if (state.activeBuildingId) {
+      const data = t(`buildings.${state.activeBuildingId}`);
+      if (data?.projects) renderActiveCaseStudy(data, false);
+    }
+  }
+
+  function openScreenLightbox(screenIdx = 0) {
+    const screens = getActiveProjectScreens();
+    if (!screens.length) return;
+    state.activeScreenIndex = screenIdx;
+    renderScreenLightbox();
+    const lbModal = document.getElementById("screen-lightbox");
+    if (lbModal && !lbModal.open) {
+      lbModal.removeAttribute("data-closing");
+      lbModal.showModal();
+    }
+  }
+
+  function renderActiveCaseStudy(data, animate = false) {
+    const projects = data.projects || [];
+    const tabsEl = document.getElementById("modal-case-tabs");
+    const detailEl = document.getElementById("modal-case-detail");
+    if (!tabsEl || !detailEl || !projects.length) return;
+
+    const idx = Math.max(0, Math.min(projects.length - 1, state.activeProjectIndex));
+    state.activeProjectIndex = idx;
+    const proj = projects[idx];
+
+    tabsEl.innerHTML = projects
+      .map((p, i) => {
+        const selected = i === idx;
+        const tabId = `case-tab-${escapeHtml(p.id || i)}`;
+        return `
+          <button
+            type="button"
+            id="${tabId}"
+            class="case-top-tab"
+            role="tab"
+            aria-selected="${selected}"
+            aria-controls="modal-case-detail"
+            tabindex="${selected ? "0" : "-1"}"
+            data-case-idx="${i}"
+          >
+            <span class="case-top-tab__kicker">${escapeHtml(p.kicker || `0${i + 1}`)}</span>
+            <span class="case-top-tab__label">${escapeHtml(p.tabTitle || p.title)}</span>
+          </button>`;
+      })
+      .join("");
+
+    detailEl.setAttribute("aria-labelledby", `case-tab-${escapeHtml(proj.id || idx)}`);
+
+    const screens = proj.screens || [];
+    let sliderHtml = "";
+    if (screens.length > 0) {
+      const sIdx = Math.max(0, Math.min(screens.length - 1, state.activeScreenIndex));
+      state.activeScreenIndex = sIdx;
+      const cur = screens[sIdx];
+
+      const navArrows =
+        screens.length > 1
+          ? `
+            <button type="button" class="shot-nav-btn shot-nav-btn--prev" data-action="prev-screen" aria-label="Previous screenshot">‹</button>
+            <button type="button" class="shot-nav-btn shot-nav-btn--next" data-action="next-screen" aria-label="Next screenshot">›</button>`
+          : "";
+
+      const pillsHtml = screens
+        .map(
+          (s, i) => `
+          <button
+            type="button"
+            class="shot-pill"
+            aria-selected="${i === sIdx}"
+            data-screen-idx="${i}"
+          >${escapeHtml(s.label)}</button>`
+        )
+        .join("");
+
+      sliderHtml = `
+        <div class="shot-slider">
+          <div class="shot-window">
+            <div class="shot-window__bar">
+              <span class="shot-window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="shot-window__title">${escapeHtml(cur.url || cur.label)}</span>
+              <button type="button" class="shot-window__zoom" data-action="zoom-screen">
+                ${escapeHtml(t("modal.zoomBtn"))}
+              </button>
+            </div>
+            <div class="shot-stage">
+              <img
+                src="${escapeHtml(cur.src)}"
+                alt="${escapeHtml(cur.label)}"
+                class="shot-stage__img"
+                data-action="zoom-screen"
+              >
+              ${navArrows}
+            </div>
+          </div>
+          <div class="shot-controls">
+            <div class="shot-pills" role="tablist">${pillsHtml}</div>
+          </div>
+          <p class="shot-caption">${escapeHtml(cur.caption || "")}</p>
+        </div>`;
+    }
+
+    const kpisHtml = (proj.metrics || []).length
+      ? `
+        <dl class="concise-kpis">
+          ${proj.metrics
+            .map((m) => `<div class="concise-kpi"><dt>${escapeHtml(m.label)}</dt><dd>${escapeHtml(m.value)}</dd></div>`)
+            .join("")}
+        </dl>`
+      : "";
+
+    const featuresHtml = (proj.features || []).length
+      ? `
+        <section class="concise-stack">
+          <h3 class="rpg-modal__heading">${escapeHtml(t("modal.featuresHeading"))}</h3>
+          <div class="concise-features">
+            ${proj.features
+              .map(
+                (f) => `
+              <div class="concise-feature">
+                <h4 class="concise-feature__title">
+                  <span aria-hidden="true">${escapeHtml(f.icon || "▸")}</span>
+                  <span>${escapeHtml(f.title)}</span>
+                </h4>
+                <p class="concise-feature__text">${escapeHtml(f.text)}</p>
+              </div>`
+              )
+              .join("")}
+          </div>
+        </section>`
+      : "";
+
+    const integrationsHtml = (proj.integrations || []).length
+      ? `
+        <section class="concise-stack">
+          <h3 class="rpg-modal__heading">${escapeHtml(t("modal.integrationsHeading"))}</h3>
+          <ul class="concise-stack__chips" role="list">
+            ${proj.integrations
+              .map((it) => {
+                const name = typeof it === "string" ? it : it.name;
+                const isKey = typeof it === "object" && it.key;
+                return `<li class="integration-chip${isKey ? " integration-chip--key" : ""}">${escapeHtml(name)}</li>`;
+              })
+              .join("")}
+          </ul>
+        </section>`
+      : "";
+
+    detailEl.innerHTML = `
+      ${sliderHtml}
+      <div class="case-concise__info">
+        <div class="concise-intro">
+          <div class="concise-intro__head">
+            <h2 class="concise-intro__title">${escapeHtml(proj.title)}</h2>
+          </div>
+          <p class="concise-intro__text">${escapeHtml(proj.summary || "")}</p>
+          ${kpisHtml}
+        </div>
+        ${featuresHtml}
+        ${integrationsHtml}
+      </div>
+    `;
+
+    syncUrlHash(getCurrentCaseHash());
+
+    if (animate) {
+      detailEl.classList.remove("is-switching");
+      void detailEl.offsetWidth;
+      detailEl.classList.add("is-switching");
+    }
+  }
+
+  function openContactInquiryFromModal() {
+    const currentBuildingId = state.activeBuildingId;
+    const data = currentBuildingId ? t(`buildings.${currentBuildingId}`) : null;
+    const activeProj = data?.projects?.[state.activeProjectIndex] || null;
+    const caseName = activeProj ? activeProj.tabTitle || activeProj.title : data?.title || "";
+    const buildingName = data?.nav || data?.short || "ABIBABU";
+
+    populateBuildingModal("contact", false);
+    const modal = document.getElementById("building-modal");
+    if (modal && !modal.open) {
+      modal.removeAttribute("data-closing");
+      modal.showModal();
+    }
+
+    const msgInput = document.getElementById("c-message");
+    const nameInput = document.getElementById("c-name");
+    if (msgInput && caseName && currentBuildingId !== "contact") {
+      const currentVal = msgInput.value.trim();
+      if (!currentVal || currentVal === state.lastAutoDraft) {
+        const template = t("modal.inquiryDraft") || "";
+        const draft = template.replace("{case}", caseName).replace("{building}", buildingName);
+        msgInput.value = draft;
+        state.lastAutoDraft = draft;
+      }
+    }
+
+    const formEl = document.getElementById("contact-form");
+    if (formEl) {
+      formEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } else if (modal) {
+      modal.scrollTop = 0;
+    }
+    window.setTimeout(() => {
+      (nameInput && !nameInput.value.trim() ? nameInput : msgInput)?.focus();
+    }, 60);
+  }
+
+  function populateBuildingModal(buildingId, preserveTab = false) {
     const data = t(`buildings.${buildingId}`);
     const buildingMeta = BUILDINGS.find((b) => b.id === buildingId);
     if (!data || !buildingMeta) return;
 
+    if (!preserveTab || state.activeBuildingId !== buildingId) {
+      state.activeProjectIndex = 0;
+      state.activeScreenIndex = 0;
+    }
     state.activeBuildingId = buildingId;
+    preloadBuildingScreens(data);
+
+    const modalEl = document.getElementById("building-modal");
+    if (modalEl) {
+      modalEl.style.setProperty("--b-accent", buildingMeta.color);
+    }
+
     const tagEl = document.getElementById("modal-tag");
     tagEl.textContent = data.tag;
     tagEl.style.backgroundColor = buildingMeta.color;
     tagEl.style.color = "#ffffff";
     document.getElementById("modal-sector").textContent = data.sector;
 
+    const footerCta = document.getElementById("modal-footer-cta");
+    if (footerCta) footerCta.hidden = Boolean(data.isContact);
+
     document.getElementById("modal-emblem").innerHTML = `<img src="${escapeHtml(buildingMeta.sprite)}" alt="${escapeHtml(data.title)}" class="rpg-modal__sprite">`;
     document.getElementById("modal-title").textContent = data.title;
     document.getElementById("modal-subtitle").textContent = data.subtitle;
-    document.getElementById("modal-description").textContent = data.description;
 
+    const descEl = document.getElementById("modal-description");
+    const hasMultiProjects = Array.isArray(data.projects) && data.projects.length > 0;
+    if (descEl) {
+      descEl.textContent = data.description || "";
+      descEl.hidden = hasMultiProjects || !data.description;
+    }
+
+    const showcaseWrap = document.getElementById("modal-projects-showcase");
     const highlightsEl = document.getElementById("modal-highlights");
     const stackWrap = document.getElementById("modal-stack-wrap");
     const metricsWrap = document.getElementById("modal-metrics-wrap");
     const contactWrap = document.getElementById("modal-contact-wrap");
 
     if (data.isContact) {
+      if (showcaseWrap) showcaseWrap.hidden = true;
       highlightsEl.innerHTML = "";
       highlightsEl.hidden = true;
       stackWrap.hidden = true;
       metricsWrap.hidden = true;
       contactWrap.hidden = false;
+      syncUrlHash("contact");
+    } else if (hasMultiProjects) {
+      if (showcaseWrap) showcaseWrap.hidden = false;
+      highlightsEl.innerHTML = "";
+      highlightsEl.hidden = true;
+      stackWrap.hidden = true;
+      metricsWrap.hidden = true;
+      contactWrap.hidden = true;
+      renderActiveCaseStudy(data, false);
     } else {
+      if (showcaseWrap) showcaseWrap.hidden = true;
       highlightsEl.hidden = false;
       stackWrap.hidden = false;
       metricsWrap.hidden = false;
@@ -894,6 +1268,7 @@
       document.getElementById("modal-metrics").innerHTML = (data.metrics || [])
         .map((m) => `<div class="metric-box"><dt>${escapeHtml(m.label)}</dt><dd>${escapeHtml(m.value)}</dd></div>`)
         .join("");
+      syncUrlHash(buildingId);
     }
   }
 
@@ -941,7 +1316,7 @@
     if (!b) return;
 
     closeDialogue();
-    for (const id of ["building-modal", "help-modal", "region-modal"]) {
+    for (const id of ["building-modal", "help-modal", "region-modal", "screen-lightbox"]) {
       const dlg = document.getElementById(id);
       if (dlg?.open) dlg.close();
     }
@@ -956,7 +1331,7 @@
     canvas.focus({ preventScroll: true });
   }
 
-  function openBuildingModal(buildingId) {
+  function openBuildingModal(buildingId, projectIndex = 0) {
     closeDialogue();
     cancelAutoWalk();
     keysHeld.clear();
@@ -964,13 +1339,43 @@
     state.clickTarget = null;
     sfxDoor();
 
-    populateBuildingModal(buildingId);
+    state.activeBuildingId = buildingId;
+    state.activeProjectIndex = projectIndex;
+    state.activeScreenIndex = 0;
+    populateBuildingModal(buildingId, true);
     const modal = document.getElementById("building-modal");
     if (modal && !modal.open) {
       modal.removeAttribute("data-closing");
       modal.showModal();
     }
-    modal.scrollTop = 0;
+    if (modal) modal.scrollTop = 0;
+  }
+
+  function applyUrlHashRoute(fromHashChange = false) {
+    const raw = (window.location.hash || "").replace(/^#\/?/, "").trim();
+    if (!raw) {
+      if (fromHashChange) {
+        for (const id of ["screen-lightbox", "building-modal"]) {
+          const dlg = document.getElementById(id);
+          if (dlg?.open) closeModalSmooth(dlg);
+        }
+      }
+      return;
+    }
+    const [buildingId, caseId] = raw.split("/");
+    const b = BUILDINGS.find((item) => item.id === buildingId);
+    if (!b) return;
+
+    teleportPlayerToBuildingFront(buildingId);
+    snapCameraToPlayer();
+
+    let projIdx = 0;
+    if (caseId) {
+      const data = t(`buildings.${buildingId}`);
+      const found = (data?.projects || []).findIndex((p) => p.id === caseId);
+      if (found >= 0) projIdx = found;
+    }
+    openBuildingModal(buildingId, projIdx);
   }
 
   function teleportPlayerToBuildingFront(buildingId) {
@@ -3164,6 +3569,13 @@
       return;
     }
 
+    const lbOpen = document.getElementById("screen-lightbox")?.open;
+    if (lbOpen && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      e.preventDefault();
+      stepLightboxScreen(e.key === "ArrowRight" ? 1 : -1);
+      return;
+    }
+
     if (e.key === "Escape" && state.activeDialogue) {
       e.preventDefault();
       closeDialogue();
@@ -3285,7 +3697,110 @@
 
     const buildingModal = document.getElementById("building-modal");
     attachDialogFallbacks(buildingModal);
+    buildingModal?.addEventListener("close", () => syncUrlHash(""));
     document.getElementById("modal-close")?.addEventListener("click", () => closeModalSmooth(buildingModal));
+    document.getElementById("modal-footer-cta")?.addEventListener("click", () => {
+      sfxTalk();
+      openContactInquiryFromModal();
+    });
+
+    const lightboxModal = document.getElementById("screen-lightbox");
+    attachDialogFallbacks(lightboxModal);
+    document.getElementById("lightbox-close")?.addEventListener("click", () => closeModalSmooth(lightboxModal));
+    document.getElementById("lightbox-prev")?.addEventListener("click", () => stepLightboxScreen(-1));
+    document.getElementById("lightbox-next")?.addEventListener("click", () => stepLightboxScreen(1));
+
+    const onLightboxSelectIdx = (e) => {
+      const btn = e.target.closest("[data-lb-screen-idx]");
+      if (!btn) return;
+      const nextIdx = Number(btn.getAttribute("data-lb-screen-idx"));
+      if (Number.isNaN(nextIdx) || nextIdx === state.activeScreenIndex) return;
+      state.activeScreenIndex = nextIdx;
+      sfxTalk();
+      renderScreenLightbox(true);
+      if (state.activeBuildingId) {
+        const data = t(`buildings.${state.activeBuildingId}`);
+        if (data?.projects) renderActiveCaseStudy(data, false);
+      }
+    };
+    document.getElementById("lightbox-tabs")?.addEventListener("click", onLightboxSelectIdx);
+    document.getElementById("lightbox-thumbs")?.addEventListener("click", onLightboxSelectIdx);
+
+    let lbTouchStartX = null;
+    const lbStage = document.getElementById("lightbox-stage");
+    lbStage?.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch") lbTouchStartX = e.clientX;
+    });
+    lbStage?.addEventListener("pointerup", (e) => {
+      if (e.pointerType === "touch" && lbTouchStartX !== null) {
+        const dx = e.clientX - lbTouchStartX;
+        lbTouchStartX = null;
+        if (Math.abs(dx) > 40) stepLightboxScreen(dx < 0 ? 1 : -1);
+      }
+    });
+
+    const caseTabsEl = document.getElementById("modal-case-tabs");
+    caseTabsEl?.addEventListener("click", (e) => {
+      const tabBtn = e.target.closest("[data-case-idx]");
+      if (!tabBtn || !state.activeBuildingId) return;
+      const nextIdx = Number(tabBtn.getAttribute("data-case-idx"));
+      if (Number.isNaN(nextIdx) || nextIdx === state.activeProjectIndex) return;
+      state.activeProjectIndex = nextIdx;
+      state.activeScreenIndex = 0;
+      sfxTalk();
+      const data = t(`buildings.${state.activeBuildingId}`);
+      if (data) renderActiveCaseStudy(data, true);
+    });
+
+    caseTabsEl?.addEventListener("keydown", (e) => {
+      if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key) || !state.activeBuildingId) return;
+      const data = t(`buildings.${state.activeBuildingId}`);
+      const len = data?.projects?.length || 0;
+      if (len < 2) return;
+      e.preventDefault();
+      let nextIdx = state.activeProjectIndex;
+      if (e.key === "ArrowRight") nextIdx = (nextIdx + 1) % len;
+      else if (e.key === "ArrowLeft") nextIdx = (nextIdx - 1 + len) % len;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = len - 1;
+      state.activeProjectIndex = nextIdx;
+      state.activeScreenIndex = 0;
+      sfxTalk();
+      renderActiveCaseStudy(data, true);
+      caseTabsEl.querySelector(`[data-case-idx="${nextIdx}"]`)?.focus();
+    });
+
+    const caseDetailEl = document.getElementById("modal-case-detail");
+    caseDetailEl?.addEventListener("click", (e) => {
+      const screenBtn = e.target.closest("[data-screen-idx]");
+      if (screenBtn && state.activeBuildingId) {
+        const sIdx = Number(screenBtn.getAttribute("data-screen-idx"));
+        if (!Number.isNaN(sIdx) && sIdx !== state.activeScreenIndex) {
+          state.activeScreenIndex = sIdx;
+          sfxTalk();
+          const data = t(`buildings.${state.activeBuildingId}`);
+          if (data) renderActiveCaseStudy(data, false);
+        }
+        return;
+      }
+
+      const actionBtn = e.target.closest("[data-action]");
+      if (!actionBtn || !state.activeBuildingId) return;
+      const action = actionBtn.getAttribute("data-action");
+      if (action === "zoom-screen") {
+        sfxTalk();
+        openScreenLightbox(state.activeScreenIndex);
+      } else if (action === "prev-screen" || action === "next-screen") {
+        const screens = getActiveProjectScreens();
+        if (screens.length > 1) {
+          const delta = action === "next-screen" ? 1 : -1;
+          state.activeScreenIndex = (state.activeScreenIndex + delta + screens.length) % screens.length;
+          sfxTalk();
+          const data = t(`buildings.${state.activeBuildingId}`);
+          if (data) renderActiveCaseStudy(data, false);
+        }
+      }
+    });
 
     document.getElementById("modal-walk-here")?.addEventListener("click", () => {
       if (state.activeBuildingId) teleportPlayerToBuildingFront(state.activeBuildingId);
@@ -3363,6 +3878,8 @@
     setupUiControls();
 
     snapCameraToPlayer();
+    applyUrlHashRoute(false);
+    window.addEventListener("hashchange", () => applyUrlHashRoute(true));
 
     canvas.focus({ preventScroll: true });
     window.requestAnimationFrame(frame);

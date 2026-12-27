@@ -173,39 +173,50 @@
   <!-- =====================================================================
        Native Modal Dialog — Building Project Showcase & Contact Center
        ===================================================================== -->
-  <dialog id="building-modal" class="rpg-modal" closedby="any" aria-labelledby="modal-title">
+  <dialog id="building-modal" class="rpg-modal rpg-modal--showcase" closedby="any" aria-labelledby="modal-title">
     <header class="rpg-modal__header">
       <div class="rpg-modal__badge-row">
         <span id="modal-tag" class="rpg-tag">PROJECT</span>
         <span id="modal-sector" class="rpg-sector">NW SECTOR</span>
       </div>
-      <button type="button" id="modal-close" class="pixel-btn pixel-btn--ghost">
-        <span data-i18n="modal.exit">Вийти</span>
-        <span aria-hidden="true">×</span>
-      </button>
+      <div class="rpg-modal__header-actions">
+        <div class="rpg-modal__nav">
+          <button type="button" id="modal-prev" class="pixel-btn pixel-btn--ghost" aria-label="Попередня будівля">←</button>
+          <button type="button" id="modal-next" class="pixel-btn pixel-btn--ghost" aria-label="Наступна будівля">→</button>
+        </div>
+        <button type="button" id="modal-close" class="pixel-btn pixel-btn--ghost">
+          <span data-i18n="modal.exit">Вийти</span>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
     </header>
 
     <div class="rpg-modal__body">
-      <div class="rpg-modal__hero">
+      <!-- Compact Building Header -->
+      <div id="modal-hero-block" class="rpg-modal__hero">
         <div id="modal-emblem" class="rpg-modal__emblem" aria-hidden="true"></div>
-        <div>
-          <h1 id="modal-title" class="rpg-modal__title">СТО — Авторозборка</h1>
+        <div class="rpg-modal__hero-copy">
+          <h1 id="modal-title" class="rpg-modal__title">Автомобільні сервіси</h1>
           <p id="modal-subtitle" class="rpg-modal__subtitle"></p>
         </div>
       </div>
 
       <p id="modal-description" class="rpg-modal__desc"></p>
 
-      <!-- Project Highlights Grid -->
+      <!-- Multi-Project Tabs + Concise Visual Showcase -->
+      <div id="modal-projects-showcase" class="portfolio-showcase" hidden>
+        <div id="modal-case-tabs" class="case-top-tabs" role="tablist" aria-label="Проєкти напрямку"></div>
+        <article id="modal-case-detail" class="case-concise" role="tabpanel" tabindex="-1"></article>
+      </div>
+
+      <!-- Single-Project Fallback Sections -->
       <div id="modal-highlights" class="highlights-grid"></div>
 
-      <!-- Architecture / Tech Stack Chips -->
       <div id="modal-stack-wrap" class="rpg-modal__section">
         <h2 class="rpg-modal__heading" data-i18n="modal.stackHeading">Технології та екосистеми</h2>
         <ul id="modal-stack" class="stack-list" role="list"></ul>
       </div>
 
-      <!-- Impact / Results Metrics -->
       <div id="modal-metrics-wrap" class="rpg-modal__section">
         <h2 class="rpg-modal__heading" data-i18n="modal.resultsHeading">Результати впровадження</h2>
         <dl id="modal-metrics" class="metrics-grid"></dl>
@@ -265,11 +276,40 @@
       <button type="button" id="modal-walk-here" class="pixel-btn pixel-btn--ghost" data-i18n="modal.walkToDoor">
         Перейти до входу на карті
       </button>
-      <div class="rpg-modal__nav">
-        <button type="button" id="modal-prev" class="pixel-btn pixel-btn--ghost" aria-label="Попередня будівля">←</button>
-        <button type="button" id="modal-next" class="pixel-btn pixel-btn--ghost" aria-label="Наступна будівля">→</button>
-      </div>
+      <button type="button" id="modal-footer-cta" class="pixel-btn pixel-btn--primary" data-i18n="modal.discussBtn">
+        Обговорити проєкт →
+      </button>
     </footer>
+  </dialog>
+
+  <!-- =====================================================================
+       Screenshot Zoom Lightbox (Interactive Photo Gallery with Prev/Next)
+       ===================================================================== -->
+  <dialog id="screen-lightbox" class="rpg-modal screen-lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <header class="rpg-modal__header">
+      <div class="rpg-modal__badge-row">
+        <span class="rpg-tag" id="lightbox-badge">1 / 2</span>
+        <h2 id="lightbox-title" class="region-modal__title">Інтерфейс системи</h2>
+      </div>
+      <div class="rpg-modal__header-actions">
+        <div id="lightbox-tabs" class="lightbox-tabs"></div>
+        <button type="button" id="lightbox-close" class="pixel-btn pixel-btn--ghost">
+          <span data-i18n="modal.closeZoom">Закрити</span>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+    </header>
+    <div class="screen-lightbox__body">
+      <div id="lightbox-stage" class="screen-lightbox__img-wrap">
+        <button type="button" id="lightbox-prev" class="lightbox-arrow lightbox-arrow--prev" aria-label="Попередній скріншот">‹</button>
+        <img id="lightbox-img" class="screen-lightbox__img" src="" alt="">
+        <button type="button" id="lightbox-next" class="lightbox-arrow lightbox-arrow--next" aria-label="Наступний скріншот">›</button>
+      </div>
+      <div class="screen-lightbox__footer">
+        <p id="lightbox-caption" class="screen-lightbox__caption"></p>
+        <div id="lightbox-thumbs" class="lightbox-thumbs"></div>
+      </div>
+    </div>
   </dialog>
 
   <!-- =====================================================================

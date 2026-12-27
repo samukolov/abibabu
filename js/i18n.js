@@ -53,9 +53,15 @@ window.ABIBABU_WORLD.I18N = {
     },
     modal: {
       exit: "Вийти",
+      discussBtn: "Обговорити проєкт →",
+      zoomBtn: "🔍 Збільшити",
+      closeZoom: "Закрити",
+      featuresHeading: "Ключові можливості",
+      integrationsHeading: "Інтеграції та обладнання",
       stackHeading: "Технології та екосистеми",
       resultsHeading: "Результати впровадження",
       walkToDoor: "Перейти до входу на карті",
+      inquiryDraft: "Вітаю! Зацікавив ваш проєкт «{case}» ({building}). Хочемо обговорити подібну систему для нашого бізнесу.",
     },
     contact: {
       emailLabel: "Пряма пошта R&D",
@@ -116,39 +122,188 @@ window.ABIBABU_WORLD.I18N = {
         short: "СТО",
         nav: "Автомобільні сервіси",
         sign: "СТО · AUTO",
-        tag: "AUTOMOTIVE ERP",
+        tag: "AUTOMOTIVE ERP · 3 ПРОЄКТИ",
         sector: "NW SECTOR · (6, 8)",
         emblem: "🔧",
-        title: "СТО — Автоматизація авторозборки",
-        subtitle: "Повний цикл: від прибуття авто до продажів на маркетплейсах",
-        description:
-          "Комплексна платформа для автоматизації підприємств авторозборки та СТО. Система контролює кожен етап життєвого циклу автомобіля-донора: прийом на майданчик, VIN-декодування, дефектовку, маркування кожної деталі штрихкодом на складі та автоматичну публікацію запчастин на десятках торгових майданчиків із синхронізацією залишків у реальному часі.",
-        highlights: [
+        title: "Автомобільні системи: Авторозбірки та СТО",
+        subtitle: "3 реалізовані платформи для ринку України, клієнтів із США/ЄС та сучасних автосервісів",
+        description: "",
+        projects: [
           {
-            title: "Прийом та VIN-розбір",
-            text: "Автоматичне розпізнавання комплектації за VIN, формування переліку вузлів, фотофіксація стану та оцінка рентабельності донора.",
+            id: "ua-dismantling",
+            kicker: "01 · Ринок України",
+            tabTitle: "Авторозбірка UA (ERP)",
+            title: "ERP та WMS система для авторозбірок України",
+            summary:
+              "Повний цикл роботи українського автошроту: прийом авто-донора за VIN з розрахунком його окупності (ROI), маркування кожної деталі штрихкодом із термопринтера на адресному складі та одночасний автопродаж на всіх ключових вітринах України без подвійних замовлень.",
+            screens: [
+              {
+                src: "./assets/screens/sto/ua-1-donor.jpg",
+                url: "dismantle-erp.ua / donors / BMW-F10",
+                label: "1. Картка авто-донора та склад",
+                caption: "Облік авто-донора з живим ROI (+139%), адресні комірки на стелажах і синхронізація кожної запчастини з OLX, Avto.pro, Prom та сайтом.",
+              },
+              {
+                src: "./assets/screens/sto/ua-2-orders.jpg",
+                url: "dismantle-erp.ua / orders / dispatch",
+                label: "2. Замовлення, Нова Пошта і Checkbox",
+                caption: "Єдине вікно замовлень з усіх маркетплейсів: автозняття деталі з вітрин, генерація ТТН Нової Пошти, чек Checkbox ПРРО та друк термоетикетки.",
+              },
+            ],
+            features: [
+              {
+                icon: "🔄",
+                title: "Автолістинг без оверсейлу",
+                text: "Публікація в 1 клік на Avto.pro, OLX, Prom.ua та Хорошоп із миттєвим зняттям проданої деталі на всіх сайтах.",
+              },
+              {
+                icon: "🏷️",
+                title: "Адресний склад і термопринтери",
+                text: "Друк QR/штрихкод-стікерів деталей і полиць на термопринтерах, швидка інвентаризація зі смартфона або сканера.",
+              },
+              {
+                icon: "📦",
+                title: "Нова Пошта + Checkbox ПРРО",
+                text: "Відправка за 30 секунд: створення ТТН, друк маркування 100×100, контроль післяплати й автоматичний фіскальний чек.",
+              },
+              {
+                icon: "📊",
+                title: "Рентабельність кожного кузова",
+                text: "Прозора аналітика по кожному розібраному авто: витрати на викуп, сума вже проданих вузлів та залишок на полицях.",
+              },
+            ],
+            integrations: [
+              { name: "Нова Пошта API", key: true },
+              { name: "Checkbox ПРРО", key: true },
+              { name: "OLX Business", key: true },
+              { name: "Avto.pro", key: true },
+              { name: "Prom.ua", key: true },
+              { name: "Хорошоп (Horoshop)", key: true },
+              { name: "Термопринтери (Zebra / Xprinter)", key: true },
+              { name: "2D Сканери штрихкодів" },
+              { name: "VIN / OEM каталоги" },
+            ],
+            metrics: [
+              { label: "Розбір та оприбуткування", value: "3.5× швидше" },
+              { label: "Подвійні продажі", value: "0% оверсейлу" },
+              { label: "Оформлення відправки", value: "< 35 сек" },
+            ],
           },
           {
-            title: "Складське маркування",
-            text: "Друк QR/штрихкодів, адресне зберігання на стелажах, мобільний застосунок для механіків і комірників.",
+            id: "global-saas",
+            kicker: "02 · США та Європа",
+            tabTitle: "Міжнародна ERP-SaaS",
+            title: "Міжнародна ERP-SaaS платформа авторозбірок з AI та бек-офісом",
+            summary:
+              "Хмарна SaaS-система для закордонних авторозбірок: власники маркетів у США/ЄС лише завантажують сирі фото запчастин, а українські менеджери разом із AI-сервісами очищують фото, розпізнають OEM-номери, оцінюють деталі й ведуть продажі на eBay.",
+            screens: [
+              {
+                src: "./assets/screens/sto/saas-1-ai-studio.jpg",
+                url: "partflow-cloud.io / ai-studio / listing-88412",
+                label: "1. AI Фото-студія, OCR та оцінка eBay",
+                caption: "AI автоматично вирізає білий студійний фон із гаражного фото, зчитує OEM-номер (OCR), підбирає сумісність авто (Fitment) і ринкову ціну на eBay.",
+              },
+              {
+                src: "./assets/screens/sto/saas-2-backoffice.jpg",
+                url: "partflow-cloud.io / global-yards / queue",
+                label: "2. Мультимаркет-черга UA менеджерів",
+                caption: "Єдиний кабінет українського бек-офісу для обслуговування десятків шротів США та Європи: аналітика eBay/PayPal, черга лотів і поштові перевізники.",
+              },
+            ],
+            features: [
+              {
+                icon: "📸",
+                title: "Мінімум дій на складі клієнта",
+                text: "Працівник за кордоном витрачає 15 секунд на фото деталі зі смартфона й стікер із термопринтера — без заповнення форм.",
+              },
+              {
+                icon: "🇺🇦",
+                title: "Український бек-офіс + AI",
+                text: "AI чистить фон фото і читає шильдики (OCR), а команда українських менеджерів заповнює картки, оцінює стан і публікує лоти.",
+              },
+              {
+                icon: "🌐",
+                title: "Глибока інтеграція eBay & PayPal",
+                text: "Мультитенантна робота з десятками магазинів eBay Motors, таблиці Fitment, прийом оплат, інвойси та повернення через PayPal.",
+              },
+              {
+                icon: "🚚",
+                title: "Поштові агенти і хмарний друк",
+                text: "Автопідбір тарифів міжнародної доставки та прямий хмарний друк шипінг-етикеток на термопринтери складів у США та ЄС.",
+              },
+            ],
+            integrations: [
+              { name: "eBay Motors API", key: true },
+              { name: "PayPal Commerce", key: true },
+              { name: "AI Photo & OCR сервіси", key: true },
+              { name: "Поштові агенти (UPS / FedEx / USPS / DHL)", key: true },
+              { name: "Хмарні термопринтери (ZPL)", key: true },
+              { name: "Multi-Tenant SaaS Billing" },
+              { name: "Fitment (EPID / K-Type)" },
+            ],
+            metrics: [
+              { label: "Час власника на місці", value: "15 сек (лише фото)" },
+              { label: "Швидкість лістингу з AI", value: "4.2× швидше" },
+              { label: "Архітектура", value: "Multi-Tenant SaaS" },
+            ],
           },
           {
-            title: "Мультиплатформні продажі",
-            text: "Автоматичний лістинг на eBay Motors, Allegro, OLX, власному сайті та B2B-порталах із миттєвим зняттям проданих позицій.",
+            id: "sto-dms",
+            kicker: "03 · Автосервіс",
+            tabTitle: "Система управління СТО",
+            title: "Цифрова система управління СТО та автосервісом (DMS)",
+            summary:
+              "Єдина платформа для автоматизації автосервісу: візуальний календар завантаження підйомників і боксів, цифрова фотодіагностика авто з онлайн-погодженням кошторису клієнтом у месенджері, складський облік запчастин та авторозрахунок зарплати майстрів.",
+            screens: [
+              {
+                src: "./assets/screens/sto/sto-1-calendar.jpg",
+                url: "workshop-dms.pro / dispatch / calendar",
+                label: "1. Календар постів і підйомників",
+                caption: "Візуальна шахматка ремзони по годинах і боксах: контроль завантаження підйомників (89%), статуси ремонтів та активні заказ-наряди.",
+              },
+              {
+                src: "./assets/screens/sto/sto-2-workorder.jpg",
+                url: "workshop-dms.pro / work-order / 4092",
+                label: "2. Фотодіагностика та заказ-наряд",
+                caption: "Інтерактивна схема вузлів авто з фото несправностей від механіка, розрахунок робіт за нормо-годинами і погодження клієнтом у Telegram в 1 клік.",
+              },
+            ],
+            features: [
+              {
+                icon: "📅",
+                title: "Шахматка боксів без простоїв",
+                text: "Наочний розклад підйомників, діагностів та змін майстрів із миттєвою карткою клієнта при дзвінку через IP-телефонію.",
+              },
+              {
+                icon: "📲",
+                title: "Фотозвіт і погодження в Telegram",
+                text: "Механік додає фото зношених деталей до огляду, а клієнт бачить прозорий кошторис на телефоні й підтверджує ремонт в 1 клік.",
+              },
+              {
+                icon: "🔩",
+                title: "Склад запчастин і олив на розлив",
+                text: "Точне списання деталей за штрихкодами та ПММ у літрах під конкретний наряд, підбір по VIN/TecDoc та замовлення у постачальників.",
+              },
+              {
+                icon: "👨‍🔧",
+                title: "Зарплата майстрів і сервісна історія",
+                text: "Автоматичне нарахування % або нормо-годин механікам, фіскалізація чеків та автонагадування клієнтам про наступне ТО.",
+              },
+            ],
+            integrations: [
+              { name: "Telegram / Viber погодження", key: true },
+              { name: "Checkbox ПРРО & POS", key: true },
+              { name: "VIN / TecDoc каталоги", key: true },
+              { name: "API постачальників запчастин", key: true },
+              { name: "IP-телефонія (Binotel / Ringostat)" },
+              { name: "Термопринтери та сканери" },
+            ],
+            metrics: [
+              { label: "Завантаження підйомників", value: "+32% без простоїв" },
+              { label: "Середній чек із фотозвітом", value: "+24% до чеку" },
+              { label: "Повернення на планове ТО", value: "78% клієнтів" },
+            ],
           },
-        ],
-        stack: [
-          "VIN Decoder API",
-          "Barcode / QR WMS",
-          "eBay & Allegro Sync",
-          "Node.js / TypeScript",
-          "PostgreSQL",
-          "Mobile Scanner App",
-        ],
-        metrics: [
-          { label: "Прискорення розборки", value: "3.4×" },
-          { label: "Точність залишків", value: "99.7%" },
-          { label: "Каналів продажу", value: "8+" },
         ],
       },
       ems: {
@@ -332,9 +487,9 @@ window.ABIBABU_WORLD.I18N = {
         name: "Sam",
         role: "Systems & Automotive Lead",
         lines: [
-          "Привіт! Я Sam. Ласкаво просимо до нашого інтерактивного міста-портфоліо!",
-          "Кожна будівля тут — реальна система, яку ми спроєктували. Зайди в СТО на північному заході — ми там автоматизували весь шлях авторозборки аж до продажів на маркетплейсах!",
-          "А ще поруч стоїть муніципальний центр EMS. Можеш просто зайти у двері або клікнути мишкою по будь-якій будівлі!",
+          "Привіт! Я Sam. Ласкаво просимо до нашого інтерактивного міста-портфоліо ABIBABU!",
+          "Зайди в будівлю Автомобільних сервісів (СТО) на північному заході — там зібрано одразу 3 наші гордості: українську ERP для авторозбірок, міжнародну SaaS-систему з AI та українським бек-офісом для США і ЄС, а також платформу управління СТО!",
+          "А поруч у центрі стоїть муніципальний хаб EMS. Просто заходь у двері або клікай мишкою по будь-якій будівлі!",
         ],
       },
       dek: {
@@ -406,9 +561,15 @@ window.ABIBABU_WORLD.I18N = {
     },
     modal: {
       exit: "Exit",
+      discussBtn: "Discuss Project →",
+      zoomBtn: "🔍 Enlarge",
+      closeZoom: "Close",
+      featuresHeading: "Key Capabilities",
+      integrationsHeading: "Integrations & Hardware",
       stackHeading: "Technologies & Ecosystems",
       resultsHeading: "Measured Outcomes",
       walkToDoor: "Walk to entrance on map",
+      inquiryDraft: "Hi ABIBABU team! I explored your \"{case}\" project ({building}) and would like to discuss a similar solution for our business.",
     },
     contact: {
       emailLabel: "Direct R&D Email",
@@ -469,39 +630,188 @@ window.ABIBABU_WORLD.I18N = {
         short: "Auto / STO",
         nav: "Automotive Services",
         sign: "AUTO · STO",
-        tag: "AUTOMOTIVE ERP",
+        tag: "AUTOMOTIVE ERP · 3 SYSTEMS",
         sector: "NW SECTOR · (6, 8)",
         emblem: "🔧",
-        title: "Auto Dismantling & Service Automation",
-        subtitle: "End-to-end pipeline from vehicle intake to multi-platform parts sales",
-        description:
-          "A complete industrial automation platform built for automotive dismantling yards and service hubs. It tracks every donor vehicle from yard intake and VIN decoding through inspection, barcode warehouse shelving, and automated multi-marketplace publishing with live inventory sync.",
-        highlights: [
+        title: "Automotive Systems: Dismantling & Service Centers",
+        subtitle: "3 production ERP & SaaS platforms built for the Ukrainian market, US/EU salvage yards, and modern repair shops",
+        description: "",
+        projects: [
           {
-            title: "Intake & VIN Decoding",
-            text: "Automatic trim and parts breakdown from VIN, photo inspection workflows, and profitability estimation per vehicle.",
+            id: "ua-dismantling",
+            kicker: "01 · Ukraine Market",
+            tabTitle: "Auto Dismantling ERP (UA)",
+            title: "Auto Dismantling ERP & Warehouse System (Ukraine)",
+            summary:
+              "End-to-end platform for Ukrainian auto dismantling yards: donor vehicle VIN intake with live ROI tracking, thermal barcode shelf labeling, simultaneous multi-marketplace sales without double-selling, and 1-click Nova Poshta + Checkbox fiscal dispatch.",
+            screens: [
+              {
+                src: "./assets/screens/sto/ua-1-donor.jpg",
+                url: "dismantle-erp.ua / donors / BMW-F10",
+                label: "1. Donor Vehicle ROI & Parts Stock",
+                caption: "Tracks donor car ROI (+139%), bin-level warehouse shelf locations, and live sync status across OLX, Avto.pro, Prom.ua, and Horoshop.",
+              },
+              {
+                src: "./assets/screens/sto/ua-2-orders.jpg",
+                url: "dismantle-erp.ua / orders / dispatch",
+                label: "2. Orders, Nova Poshta & Checkbox",
+                caption: "Unified marketplace order inbox with instant cross-channel auto-delisting, Nova Poshta waybill generation, Checkbox fiscal receipt, and thermal label print.",
+              },
+            ],
+            features: [
+              {
+                icon: "🔄",
+                title: "Zero-Oversell Marketplace Sync",
+                text: "1-click publishing to Avto.pro, OLX, Prom.ua, and Horoshop with automatic sub-second delisting when a part sells.",
+              },
+              {
+                icon: "🏷️",
+                title: "Bin WMS & Thermal Printers",
+                text: "Prints oil-resistant QR/barcode stickers for parts and racks on Zebra/Xprinter thermal printers with mobile scanner stocktakes.",
+              },
+              {
+                icon: "📦",
+                title: "Nova Poshta + Checkbox Fiscal",
+                text: "30-second fulfillment: generates 100×100 shipping labels, tracks NovaPay COD payouts, and registers statutory fiscal receipts.",
+              },
+              {
+                icon: "📊",
+                title: "Per-Vehicle Donor ROI",
+                text: "Exact unit economics for every dismantled donor car: purchase cost vs. sold parts revenue and remaining shelf inventory value.",
+              },
+            ],
+            integrations: [
+              { name: "Nova Poshta API", key: true },
+              { name: "Checkbox Fiscal PRRO", key: true },
+              { name: "OLX Business", key: true },
+              { name: "Avto.pro", key: true },
+              { name: "Prom.ua", key: true },
+              { name: "Horoshop", key: true },
+              { name: "Thermal Printers (ZPL / ESC-POS)", key: true },
+              { name: "2D Barcode Scanners" },
+              { name: "VIN & OEM Cross-Catalogs" },
+            ],
+            metrics: [
+              { label: "Dismantling Intake", value: "3.5× faster" },
+              { label: "Duplicate Sales", value: "0% oversell" },
+              { label: "Parcel Dispatch", value: "< 35 sec" },
+            ],
           },
           {
-            title: "Warehouse Barcode WMS",
-            text: "Instant QR/barcode labeling, shelf-bin tracking, and mobile scanning tools for mechanics and warehouse operators.",
+            id: "global-saas",
+            kicker: "02 · US & Europe",
+            tabTitle: "International ERP-SaaS",
+            title: "International Auto Dismantling ERP-SaaS with AI & Back-Office",
+            summary:
+              "Multi-tenant cloud SaaS for US and European salvage yards: yard owners simply snap raw part photos on-site, while AI services and a dedicated Ukrainian back-office team handle photo cleanup, OEM OCR, valuation, eBay Motors listings, and global shipping.",
+            screens: [
+              {
+                src: "./assets/screens/sto/saas-1-ai-studio.jpg",
+                url: "partflow-cloud.io / ai-studio / listing-88412",
+                label: "1. AI Photo Studio, OCR & eBay Builder",
+                caption: "AI turns raw garage snaps into studio-white cutouts, reads OEM numbers via OCR, matches vehicle Fitment, and recommends eBay Motors pricing.",
+              },
+              {
+                src: "./assets/screens/sto/saas-2-backoffice.jpg",
+                url: "partflow-cloud.io / global-yards / queue",
+                label: "2. Multi-Tenant Queue & Analytics",
+                caption: "Centralized Ukrainian operator hub managing 14+ US/EU salvage yards with live eBay & PayPal revenue metrics and carrier fulfillment.",
+              },
+            ],
+            features: [
+              {
+                icon: "📸",
+                title: "15-Second Yard Photo Upload",
+                text: "Foreign yard workers only take raw mobile photos and apply a thermal QR tag — zero manual typing in the garage.",
+              },
+              {
+                icon: "🇺🇦",
+                title: "Ukrainian Back-Office + AI",
+                text: "AI cleans backgrounds and reads OEM tags via OCR while Ukrainian managers grade condition, price items, and build listings.",
+              },
+              {
+                icon: "🌐",
+                title: "eBay Motors & PayPal Native",
+                text: "Multi-tenant eBay store sync with K-Type/EPID vehicle fitment tables, PayPal checkout settlement, invoicing, and returns.",
+              },
+              {
+                icon: "🚚",
+                title: "Postal Agents & Cloud Thermal Print",
+                text: "Automated rate-shopping across international postal agents with instant cloud printing of 4×6\" labels at the client's yard.",
+              },
+            ],
+            integrations: [
+              { name: "eBay Motors API", key: true },
+              { name: "PayPal Commerce", key: true },
+              { name: "AI Photo & OCR Pipeline", key: true },
+              { name: "Postal Agents (UPS / FedEx / USPS / DHL)", key: true },
+              { name: "Cloud Thermal Printers (ZPL)", key: true },
+              { name: "Multi-Tenant SaaS Billing" },
+              { name: "Vehicle Fitment (EPID / K-Type)" },
+            ],
+            metrics: [
+              { label: "Yard Owner Effort", value: "15 sec (photo only)" },
+              { label: "Listing Speed with AI", value: "4.2× faster" },
+              { label: "Architecture", value: "Multi-Tenant SaaS" },
+            ],
           },
           {
-            title: "Multi-Platform Sales",
-            text: "Automated publishing to eBay Motors, Allegro, OLX, B2B portals, and custom storefronts with instant sold-item delisting.",
+            id: "sto-dms",
+            kicker: "03 · Auto Repair",
+            tabTitle: "Service Station DMS (STO)",
+            title: "Modern Auto Service Station & Workshop Platform (DMS)",
+            summary:
+              "All-in-one management software for auto repair shops: visual bay & lift scheduling, digital vehicle inspection with mechanic photos and 1-click client approval in Telegram/Viber, parts & bulk fluids inventory, and automated technician payroll.",
+            screens: [
+              {
+                src: "./assets/screens/sto/sto-1-calendar.jpg",
+                url: "workshop-dms.pro / dispatch / calendar",
+                label: "1. Bay & Lift Dispatch Calendar",
+                caption: "Visual hourly schedule across 6 workshop bays tracking live lift capacity (89%), repair progress statuses, and active work orders.",
+              },
+              {
+                src: "./assets/screens/sto/sto-2-workorder.jpg",
+                url: "workshop-dms.pro / work-order / 4092",
+                label: "2. Photo Inspection & Digital Work Order",
+                caption: "Interactive car fault diagram with real mechanic inspection photos, norm-hour labor + parts breakdown, and 1-click Telegram client approval.",
+              },
+            ],
+            features: [
+              {
+                icon: "📅",
+                title: "Visual Bay & Lift Dispatch",
+                text: "Hourly timeline eliminates idle lifts and booking overlaps while VoIP caller-ID opens the client's vehicle card immediately.",
+              },
+              {
+                icon: "📲",
+                title: "Photo Proof & 1-Click Approval",
+                text: "Mechanics attach photos of worn parts; drivers review a clear mobile estimate in Telegram/Viber and approve repairs in 1 tap.",
+              },
+              {
+                icon: "🔩",
+                title: "Parts & Bulk Fluids Inventory",
+                text: "Tracks barcoded stock and fractional liters of drum oil per work order, with VIN/TecDoc cross-lookup and supplier ordering.",
+              },
+              {
+                icon: "👨‍🔧",
+                title: "Mechanic Payroll & VIN History",
+                text: "Automatically calculates technician commissions by norm-hours, prints fiscal receipts, and triggers repeat maintenance reminders.",
+              },
+            ],
+            integrations: [
+              { name: "Telegram / Viber Approval Bot", key: true },
+              { name: "Checkbox Fiscal & POS", key: true },
+              { name: "VIN / TecDoc Catalogs", key: true },
+              { name: "Parts Supplier B2B APIs", key: true },
+              { name: "VoIP Telephony (Binotel / Ringostat)" },
+              { name: "Thermal Printers & Barcode Scanners" },
+            ],
+            metrics: [
+              { label: "Lift Utilization", value: "+32% capacity" },
+              { label: "Avg Ticket (Photo Proof)", value: "+24% upsell" },
+              { label: "Repeat Maintenance", value: "78% retention" },
+            ],
           },
-        ],
-        stack: [
-          "VIN Decoder API",
-          "Barcode / QR WMS",
-          "eBay & Allegro Sync",
-          "Node.js / TypeScript",
-          "PostgreSQL",
-          "Mobile Scanner App",
-        ],
-        metrics: [
-          { label: "Dismantling Throughput", value: "3.4×" },
-          { label: "Inventory Accuracy", value: "99.7%" },
-          { label: "Sales Channels", value: "8+" },
         ],
       },
       ems: {
@@ -685,8 +995,8 @@ window.ABIBABU_WORLD.I18N = {
         name: "Sam",
         role: "Systems & Automotive Lead",
         lines: [
-          "Hey there! I'm Sam. Welcome to our interactive R&D portfolio town!",
-          "Every building here represents a real system we engineered. Check out the Auto Hub (STO) to the northwest — we automated the entire vehicle dismantling pipeline all the way to marketplace sales!",
+          "Hey there! I'm Sam. Welcome to our interactive ABIBABU R&D portfolio town!",
+          "Step into the Automotive Services hub (STO) to the northwest — inside are 3 flagship platforms we built: a Ukrainian Auto Dismantling ERP, an international Cloud SaaS with AI and a Ukrainian back-office team for US & EU yards, and our Service Station DMS!",
           "Just north of the square is our municipal EMS headquarters. Walk through any door or simply click a building with your mouse!",
         ],
       },
