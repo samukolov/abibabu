@@ -816,6 +816,10 @@ dialog.rpg-modal {
   transition-behavior: allow-discrete;
 }
 
+dialog.rpg-modal:focus {
+  outline: none;
+}
+
 dialog.rpg-modal--showcase {
   inline-size: min(94vw, 1540px);
   max-inline-size: 1540px;
@@ -1718,12 +1722,23 @@ dialog.rpg-modal[open]:where(:not([data-closing])) {
   color: var(--accent-amber);
 }
 
-.help-credit {
-  padding-block-start: 0.75rem;
+.help-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-block-start: 0.9rem;
   border-block-start: 1px solid var(--ui-border-soft);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ui-muted);
+}
+
+.help-explore-btn {
+  min-block-size: 2.6rem;
+  padding-inline: 1.4rem;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .help-explore-btn {
+    inline-size: 100%;
+  }
 }
 
 /* Regional Map Modal */

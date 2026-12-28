@@ -4022,6 +4022,11 @@
         helpModal.removeAttribute("data-closing");
         helpModal.showModal();
         helpModal.scrollTop = 0;
+        if (window.matchMedia("(pointer: fine)").matches) {
+          document.getElementById("help-close")?.focus({ preventScroll: true });
+        } else {
+          helpModal.focus({ preventScroll: true });
+        }
       }
     });
     document.getElementById("help-close")?.addEventListener("click", () => closeModalSmooth(helpModal));
@@ -4313,6 +4318,11 @@
       hModal.removeAttribute("data-closing");
       hModal.showModal();
       hModal.scrollTop = 0;
+      if (window.matchMedia("(pointer: fine)").matches) {
+        document.getElementById("help-close")?.focus({ preventScroll: true });
+      } else {
+        hModal.focus({ preventScroll: true });
+      }
     } else {
       canvas.focus({ preventScroll: true });
     }

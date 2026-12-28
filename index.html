@@ -389,12 +389,17 @@
   <!-- =====================================================================
        Native Modal Dialog — Controls & World Guide
        ===================================================================== -->
-  <dialog id="help-modal" class="rpg-modal rpg-modal--compact" closedby="any" aria-labelledby="help-title">
+  <dialog id="help-modal" class="rpg-modal rpg-modal--compact" closedby="any" tabindex="-1" aria-labelledby="help-title">
     <header class="rpg-modal__header">
       <span class="rpg-tag">WORLD GUIDE</span>
-      <button type="button" id="help-close" class="pixel-btn pixel-btn--ghost">
-        <span data-i18n="modal.exit">Вийти</span>
-        <span aria-hidden="true">×</span>
+      <button
+        type="button"
+        class="hud-panel hud-icon-btn lang-toggle"
+        data-lang-toggle
+        aria-label="Перемкнути мову на англійську"
+        data-i18n-aria-label="controls.langToggle"
+      >
+        <span class="lang-toggle__code" lang="uk">UK</span>
       </button>
     </header>
     <div class="rpg-modal__body">
@@ -405,9 +410,11 @@
         <li><strong data-i18n="help.k3Title">Карта та клік:</strong> <span data-i18n="help.k3Desc">Свайпайте (перетягуйте) екран для переміщення по карті, а клік по дорозі чи парку направить туди персонажа.</span></li>
         <li><strong data-i18n="help.k4Title">Жителі міста (Sam, Dek, Nik):</strong> <span data-i18n="help.k4Desc">Підійдіть і натисніть Space/Enter або клікніть по NPC, щоб поспілкуватись.</span></li>
       </ul>
-      <p class="help-credit" data-i18n="help.credit">
-        Авторський 32-bit HD піксель-арт світ ABIBABU Town.
-      </p>
+      <div class="help-actions">
+        <button type="button" id="help-close" class="pixel-btn pixel-btn--primary help-explore-btn" data-i18n="help.exploreBtn">
+          Досліджувати
+        </button>
+      </div>
     </div>
   </dialog>
 

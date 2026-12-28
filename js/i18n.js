@@ -123,7 +123,7 @@ window.ABIBABU_WORLD.I18N = {
         "Свайпайте (перетягуйте) екран для переміщення по карті, а клік по дорозі чи парку направить туди персонажа.",
       k4Title: "Жителі міста (Sam, Dek, Nik):",
       k4Desc: "Підійдіть і натисніть Space/Enter або клікніть по NPC, щоб поспілкуватись.",
-      credit: "Авторський 32-bit HD піксель-арт світ ABIBABU Town.",
+      exploreBtn: "Досліджувати",
     },
     region: {
       tag: "КАРТА РЕГІОНУ",
@@ -1164,7 +1164,7 @@ window.ABIBABU_WORLD.I18N = {
         "Swipe or drag the screen to pan the map, and tap or click any open road or grass tile to walk there.",
       k4Title: "Town Residents (Sam, Dek, Nik):",
       k4Desc: "Walk up and press Space/Enter, or click an NPC directly to start a conversation.",
-      credit: "Bespoke 32-bit HD pixel-art world crafted for ABIBABU Town.",
+      exploreBtn: "Explore",
     },
     region: {
       tag: "REGION MAP",
