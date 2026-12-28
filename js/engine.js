@@ -65,6 +65,10 @@
     viewportH: window.innerHeight,
     camX: 0,
     camY: 0,
+    cameraFree: false,
+    isPanning: false,
+    camVelX: 0,
+    camVelY: 0,
     hoverBuilding: null,
     hoverNpc: null,
     clickTarget: null,
@@ -1363,6 +1367,9 @@
     }
 
     keysHeld.clear();
+    state.cameraFree = false;
+    state.camVelX = 0;
+    state.camVelY = 0;
     state.doorCooldown = 0;
     state.autoWalkBuildingId = buildingId;
     state.autoWalkRetryTimer = 0;
@@ -1376,6 +1383,8 @@
     closeDialogue();
     cancelAutoWalk();
     keysHeld.clear();
+    state.camVelX = 0;
+    state.camVelY = 0;
     player.path = [];
     state.clickTarget = null;
     sfxDoor();
@@ -1426,6 +1435,9 @@
     const b = BUILDINGS.find((item) => item.id === buildingId);
     if (!b) return;
     cancelAutoWalk();
+    state.cameraFree = false;
+    state.camVelX = 0;
+    state.camVelY = 0;
     player.tx = b.front.x;
     player.ty = b.front.y;
     player.fromX = b.front.x;
@@ -1457,6 +1469,8 @@
   function openNpcDialogue(npc) {
     cancelAutoWalk();
     keysHeld.clear();
+    state.camVelX = 0;
+    state.camVelY = 0;
     player.path = [];
     state.clickTarget = null;
 
@@ -1662,6 +1676,9 @@
 
     const kbDir = getKeyboardDir();
     if (kbDir) {
+      state.cameraFree = false;
+      state.camVelX = 0;
+      state.camVelY = 0;
       cancelAutoWalk();
       player.path = [];
       state.clickTarget = null;
@@ -1684,6 +1701,23 @@
           } else {
             player.path = [];
             state.autoWalkRetryTimer = 0.2;
+          }
+        } else if (state.clickTarget) {
+          const { dx, dy } = DIR_VEC[nextDir];
+          const blockingNpc = getNpcAtTile(player.tx + dx, player.ty + dy);
+          if (blockingNpc) blockingNpc.waitTimer = 0;
+
+          const detour = computePath(player.tx, player.ty, state.clickTarget.x, state.clickTarget.y, false);
+          if (detour.length > 0) {
+            player.path = detour;
+            const retryDir = player.path.shift();
+            if (!tryStartPlayerStep(retryDir)) {
+              player.path = [];
+              state.clickTarget = null;
+            }
+          } else {
+            player.path = [];
+            state.clickTarget = null;
           }
         } else {
           player.path = [];
@@ -1928,18 +1962,32 @@
     return { x: MAP.PLAYER_SPAWN.x, y: MAP.PLAYER_SPAWN.y };
   }
 
-  function snapCameraToPlayer() {
+  function clampCamera(x, y) {
     const tilePx = TILE_SIZE * state.scale;
     const worldPxW = COLS * tilePx;
     const worldPxH = ROWS * tilePx;
-    state.camX =
-      worldPxW <= state.viewportW
-        ? -(state.viewportW - worldPxW) / 2
-        : Math.max(0, Math.min(worldPxW - state.viewportW, (player.px + TILE_SIZE / 2) * state.scale - state.viewportW / 2));
-    state.camY =
-      worldPxH <= state.viewportH
-        ? -(state.viewportH - worldPxH) / 2
-        : Math.max(0, Math.min(worldPxH - state.viewportH, (player.py + TILE_SIZE / 2) * state.scale - state.viewportH / 2));
+
+    return {
+      x:
+        worldPxW <= state.viewportW
+          ? -(state.viewportW - worldPxW) / 2
+          : Math.max(0, Math.min(worldPxW - state.viewportW, x)),
+      y:
+        worldPxH <= state.viewportH
+          ? -(state.viewportH - worldPxH) / 2
+          : Math.max(0, Math.min(worldPxH - state.viewportH, y)),
+    };
+  }
+
+  function snapCameraToPlayer() {
+    const targetX = (player.px + TILE_SIZE / 2) * state.scale - state.viewportW / 2;
+    const targetY = (player.py + TILE_SIZE / 2) * state.scale - state.viewportH / 2;
+    const clamped = clampCamera(targetX, targetY);
+    state.camX = clamped.x;
+    state.camY = clamped.y;
+    state.cameraFree = false;
+    state.camVelX = 0;
+    state.camVelY = 0;
   }
 
   function applyOrientationLayout(nextOrientation) {
@@ -2009,6 +2057,10 @@
     if (orientationChanged) {
       applyOrientationLayout(nextOrientation);
       snapCameraToPlayer();
+    } else if (state.cameraFree) {
+      const clamped = clampCamera(state.camX, state.camY);
+      state.camX = clamped.x;
+      state.camY = clamped.y;
     }
 
     canvas.width = Math.floor(state.viewportW * dpr);
@@ -2017,25 +2069,38 @@
   }
 
   function updateCamera(dt) {
-    const tilePx = TILE_SIZE * state.scale;
-    const worldPxW = COLS * tilePx;
-    const worldPxH = ROWS * tilePx;
+    if (state.cameraFree) {
+      if (!state.isPanning && (state.camVelX !== 0 || state.camVelY !== 0)) {
+        const nextX = state.camX + state.camVelX * dt;
+        const nextY = state.camY + state.camVelY * dt;
+        const clamped = clampCamera(nextX, nextY);
+        if (clamped.x !== nextX) state.camVelX = 0;
+        if (clamped.y !== nextY) state.camVelY = 0;
+        state.camX = clamped.x;
+        state.camY = clamped.y;
+
+        const decay = Math.exp(-8.5 * dt);
+        state.camVelX *= decay;
+        state.camVelY *= decay;
+        if (Math.hypot(state.camVelX, state.camVelY) < 12) {
+          state.camVelX = 0;
+          state.camVelY = 0;
+        }
+      } else {
+        const clamped = clampCamera(state.camX, state.camY);
+        state.camX = clamped.x;
+        state.camY = clamped.y;
+      }
+      return;
+    }
 
     const targetX = (player.px + TILE_SIZE / 2) * state.scale - state.viewportW / 2;
     const targetY = (player.py + TILE_SIZE / 2) * state.scale - state.viewportH / 2;
-
-    const clampedX =
-      worldPxW <= state.viewportW
-        ? -(state.viewportW - worldPxW) / 2
-        : Math.max(0, Math.min(worldPxW - state.viewportW, targetX));
-    const clampedY =
-      worldPxH <= state.viewportH
-        ? -(state.viewportH - worldPxH) / 2
-        : Math.max(0, Math.min(worldPxH - state.viewportH, targetY));
+    const clamped = clampCamera(targetX, targetY);
 
     const lerp = Math.min(1, dt * 10);
-    state.camX += (clampedX - state.camX) * lerp;
-    state.camY += (clampedY - state.camY) * lerp;
+    state.camX += (clamped.x - state.camX) * lerp;
+    state.camY += (clamped.y - state.camY) * lerp;
   }
 
   function drawBuilding(b, tilePx) {
@@ -3603,28 +3668,33 @@
     return null;
   }
 
-  canvas.addEventListener("pointermove", (e) => {
-    if (isOverlayOpen()) return;
-    const { wx, wy } = screenToWorld(e.clientX, e.clientY);
-    state.hoverNpc = findNpcAtWorldPoint(wx, wy);
-    state.hoverBuilding = state.hoverNpc ? null : findBuildingAtWorldPoint(wx, wy);
-    canvas.classList.toggle("is-pointer", Boolean(state.hoverBuilding || state.hoverNpc));
-  });
+  const PAN_THRESHOLD_TOUCH = 10;
+  const PAN_THRESHOLD_MOUSE = 8;
 
-  canvas.addEventListener("pointerleave", () => {
-    state.hoverBuilding = null;
-    state.hoverNpc = null;
-    canvas.classList.remove("is-pointer");
-  });
+  const panState = {
+    activePointers: new Set(),
+    pointerId: null,
+    pointerType: "",
+    startX: 0,
+    startY: 0,
+    lastX: 0,
+    lastY: 0,
+    lastTime: 0,
+    vx: 0,
+    vy: 0,
+    didPan: false,
+    stoppedInertia: false,
+    suppressClickUntil: 0,
+  };
 
-  canvas.addEventListener("click", (e) => {
+  function handleCanvasTap(clientX, clientY, fromTouch = false) {
     if (state.activeDialogue) {
       advanceDialogue();
       return;
     }
     if (isOverlayOpen()) return;
 
-    const { wx, wy, tx, ty } = screenToWorld(e.clientX, e.clientY);
+    const { wx, wy, tx, ty } = screenToWorld(clientX, clientY);
     const clickedNpc = findNpcAtWorldPoint(wx, wy);
     if (clickedNpc) {
       openNpcDialogue(clickedNpc);
@@ -3641,10 +3711,189 @@
     const startY = player.moving ? player.toY : player.ty;
     const path = computePath(startX, startY, tx, ty);
     if (path.length > 0) {
+      if (fromTouch || activeOrientation === "portrait") {
+        state.cameraFree = true;
+        state.camVelX = 0;
+        state.camVelY = 0;
+      }
       cancelAutoWalk();
       player.path = path;
       state.clickTarget = { x: tx, y: ty };
     }
+  }
+
+  function finishPanPointer(e, isCancel) {
+    panState.activePointers.delete(e.pointerId);
+    if (panState.pointerId !== e.pointerId) return;
+
+    const wasPanning = state.isPanning;
+    const didPan = panState.didPan;
+    const stoppedInertia = panState.stoppedInertia;
+    const pointerType = panState.pointerType;
+    const now = performance.now();
+
+    if (wasPanning) {
+      try {
+        if (canvas.hasPointerCapture?.(e.pointerId)) {
+          canvas.releasePointerCapture(e.pointerId);
+        }
+      } catch (_) {}
+    }
+
+    state.isPanning = false;
+    canvas.classList.remove("is-panning");
+
+    const shouldCoast =
+      !isCancel &&
+      wasPanning &&
+      now - panState.lastTime < 90 &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const speed = Math.hypot(panState.vx, panState.vy);
+    if (shouldCoast && speed > 45) {
+      const maxSpeed = 2400;
+      const factor = speed > maxSpeed ? maxSpeed / speed : 1;
+      state.camVelX = panState.vx * factor;
+      state.camVelY = panState.vy * factor;
+    } else {
+      state.camVelX = 0;
+      state.camVelY = 0;
+    }
+
+    panState.pointerId = null;
+    panState.pointerType = "";
+    panState.didPan = false;
+    panState.stoppedInertia = false;
+    panState.vx = 0;
+    panState.vy = 0;
+
+    if (isCancel) return;
+
+    if (didPan || stoppedInertia) {
+      panState.suppressClickUntil = now + 450;
+      return;
+    }
+
+    if (pointerType === "touch" || pointerType === "pen") {
+      panState.suppressClickUntil = now + 450;
+      handleCanvasTap(e.clientX, e.clientY, true);
+    }
+  }
+
+  canvas.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (isOverlayOpen()) return;
+
+    panState.activePointers.add(e.pointerId);
+
+    if (panState.activePointers.size > 1) {
+      if (state.isPanning && panState.pointerId !== null) {
+        try {
+          if (canvas.hasPointerCapture?.(panState.pointerId)) {
+            canvas.releasePointerCapture(panState.pointerId);
+          }
+        } catch (_) {}
+      }
+      state.isPanning = false;
+      state.camVelX = 0;
+      state.camVelY = 0;
+      panState.pointerId = null;
+      panState.pointerType = "";
+      panState.didPan = false;
+      panState.stoppedInertia = false;
+      panState.vx = 0;
+      panState.vy = 0;
+      canvas.classList.remove("is-panning");
+      panState.suppressClickUntil = performance.now() + 450;
+      return;
+    }
+
+    const wasCoastingFast = Math.hypot(state.camVelX, state.camVelY) > 120;
+    state.camVelX = 0;
+    state.camVelY = 0;
+
+    panState.pointerId = e.pointerId;
+    panState.pointerType = e.pointerType;
+    panState.startX = e.clientX;
+    panState.startY = e.clientY;
+    panState.lastX = e.clientX;
+    panState.lastY = e.clientY;
+    panState.lastTime = performance.now();
+    panState.vx = 0;
+    panState.vy = 0;
+    panState.didPan = false;
+    panState.stoppedInertia = wasCoastingFast;
+  });
+
+  canvas.addEventListener("pointermove", (e) => {
+    if (panState.pointerId === e.pointerId) {
+      if (isOverlayOpen()) {
+        finishPanPointer(e, true);
+        return;
+      }
+
+      const now = performance.now();
+      const totalDist = Math.hypot(e.clientX - panState.startX, e.clientY - panState.startY);
+      const threshold = panState.pointerType === "mouse" ? PAN_THRESHOLD_MOUSE : PAN_THRESHOLD_TOUCH;
+
+      if (!state.isPanning && totalDist >= threshold) {
+        state.isPanning = true;
+        panState.didPan = true;
+        panState.stoppedInertia = false;
+        state.cameraFree = true;
+        state.hoverBuilding = null;
+        state.hoverNpc = null;
+        canvas.classList.remove("is-pointer");
+        canvas.classList.add("is-panning");
+        try {
+          canvas.setPointerCapture(e.pointerId);
+        } catch (_) {}
+      }
+
+      if (state.isPanning) {
+        const dx = e.clientX - panState.lastX;
+        const dy = e.clientY - panState.lastY;
+        if (dx === 0 && dy === 0) return;
+
+        const clamped = clampCamera(state.camX - dx, state.camY - dy);
+        state.camX = clamped.x;
+        state.camY = clamped.y;
+
+        const dtMs = Math.max(4, now - panState.lastTime);
+        const instVx = (-dx / dtMs) * 1000;
+        const instVy = (-dy / dtMs) * 1000;
+        panState.vx = panState.vx * 0.45 + instVx * 0.55;
+        panState.vy = panState.vy * 0.45 + instVy * 0.55;
+
+        panState.lastX = e.clientX;
+        panState.lastY = e.clientY;
+        panState.lastTime = now;
+        return;
+      }
+    }
+
+    if (isOverlayOpen() || e.pointerType === "touch") return;
+    const { wx, wy } = screenToWorld(e.clientX, e.clientY);
+    state.hoverNpc = findNpcAtWorldPoint(wx, wy);
+    state.hoverBuilding = state.hoverNpc ? null : findBuildingAtWorldPoint(wx, wy);
+    canvas.classList.toggle("is-pointer", Boolean(state.hoverBuilding || state.hoverNpc));
+  });
+
+  canvas.addEventListener("pointerup", (e) => finishPanPointer(e, false));
+  canvas.addEventListener("pointercancel", (e) => finishPanPointer(e, true));
+
+  canvas.addEventListener("pointerleave", () => {
+    state.hoverBuilding = null;
+    state.hoverNpc = null;
+    canvas.classList.remove("is-pointer");
+  });
+
+  canvas.addEventListener("click", (e) => {
+    if (performance.now() < panState.suppressClickUntil) {
+      panState.suppressClickUntil = 0;
+      return;
+    }
+    handleCanvasTap(e.clientX, e.clientY, false);
   });
 
   /* ------------------------------------------------------------------------
@@ -3692,7 +3941,16 @@
   });
 
   window.addEventListener("keyup", (e) => keysHeld.delete(e.code));
-  window.addEventListener("blur", () => keysHeld.clear());
+  window.addEventListener("blur", () => {
+    keysHeld.clear();
+    panState.activePointers.clear();
+    panState.pointerId = null;
+    panState.pointerType = "";
+    panState.didPan = false;
+    panState.stoppedInertia = false;
+    state.isPanning = false;
+    canvas.classList.remove("is-panning");
+  });
 
   function setupTouchControls() {
     const dirMap = { up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight" };

@@ -118,9 +118,9 @@ window.ABIBABU_WORLD.I18N = {
       k2Title: "Вхід у будівлі:",
       k2Desc:
         "Підійдіть до дверей будівлі (або просто клікніть мишкою по будь-якій будівлі), щоб відкрити опис проєкту.",
-      k3Title: "Клік по карті:",
+      k3Title: "Карта та клік:",
       k3Desc:
-        "Клікніть у будь-яку вільну точку дороги чи парку — персонаж сам прокладе маршрут і дійде туди.",
+        "Свайпайте (перетягуйте) екран для переміщення по карті, а клік по дорозі чи парку направить туди персонажа.",
       k4Title: "Жителі міста (Sam, Dek, Nik):",
       k4Desc: "Підійдіть і натисніть Space/Enter або клікніть по NPC, щоб поспілкуватись.",
       credit: "Авторський 32-bit HD піксель-арт світ ABIBABU Town.",
@@ -1159,9 +1159,9 @@ window.ABIBABU_WORLD.I18N = {
       k2Title: "Enter Buildings:",
       k2Desc:
         "Step into any building entrance (or simply click any building with your mouse) to inspect the project.",
-      k3Title: "Click to Walk:",
+      k3Title: "Pan & Walk:",
       k3Desc:
-        "Click any open road or grass tile — your character automatically pathfinds straight there.",
+        "Swipe or drag the screen to pan the map, and tap or click any open road or grass tile to walk there.",
       k4Title: "Town Residents (Sam, Dek, Nik):",
       k4Desc: "Walk up and press Space/Enter, or click an NPC directly to start a conversation.",
       credit: "Bespoke 32-bit HD pixel-art world crafted for ABIBABU Town.",
