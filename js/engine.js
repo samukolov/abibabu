@@ -4180,17 +4180,27 @@
       } catch (_) {}
     });
 
+    const showWelcomeDialog = (modal) => {
+      if (!modal || modal.open) return;
+      modal.removeAttribute("data-closing");
+      modal.showModal();
+      modal.scrollTop = 0;
+      if (window.matchMedia("(pointer: fine)").matches) {
+        document.getElementById("welcome-enter-btn")?.focus({ preventScroll: true });
+      }
+      modal.scrollTop = 0;
+      window.requestAnimationFrame(() => {
+        modal.scrollTop = 0;
+      });
+    };
+
     const openWelcomeModal = () => {
       closeDialogue();
       cancelAutoWalk();
       keysHeld.clear();
       player.path = [];
       state.clickTarget = null;
-      if (welcomeModal && !welcomeModal.open) {
-        welcomeModal.removeAttribute("data-closing");
-        welcomeModal.showModal();
-        document.getElementById("welcome-enter-btn")?.focus();
-      }
+      showWelcomeDialog(welcomeModal);
     };
 
     document.getElementById("brand-trigger")?.addEventListener("click", () => {
@@ -4291,8 +4301,16 @@
     const bModal = document.getElementById("building-modal");
     const wModal = document.getElementById("welcome-modal");
     if (!alreadyWelcomed && !bModal?.open && wModal && !wModal.open) {
+      wModal.removeAttribute("data-closing");
       wModal.showModal();
-      document.getElementById("welcome-enter-btn")?.focus();
+      wModal.scrollTop = 0;
+      if (window.matchMedia("(pointer: fine)").matches) {
+        document.getElementById("welcome-enter-btn")?.focus({ preventScroll: true });
+      }
+      wModal.scrollTop = 0;
+      window.requestAnimationFrame(() => {
+        wModal.scrollTop = 0;
+      });
     } else {
       canvas.focus({ preventScroll: true });
     }
