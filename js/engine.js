@@ -3979,7 +3979,6 @@
       btn.addEventListener("pointercancel", release);
       btn.addEventListener("pointerleave", release);
     });
-    document.getElementById("touch-action")?.addEventListener("click", triggerInteract);
   }
 
   function setupUiControls() {

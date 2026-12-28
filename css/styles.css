@@ -511,7 +511,7 @@ dd {
   color: var(--ui-muted);
 }
 
-@media (min-width: 780px) {
+@media (min-width: 780px) and (pointer: fine) {
   .hud-hint {
     display: inline-flex;
   }
@@ -530,18 +530,18 @@ dd {
   opacity: 0.45;
 }
 
-/* Bottom Right Live Minimap */
+/* Live Minimap (Bottom Left on Mobile/Touch, Bottom Right on Desktop) */
 .hud-minimap {
   position: fixed;
-  inset-block-end: 0.75rem;
-  inset-inline-end: 0.75rem;
-  z-index: 15;
-  display: none;
+  inset-block-end: 1rem;
+  inset-inline-start: 1rem;
+  z-index: 18;
+  display: flex;
   align-items: center;
   justify-content: center;
-  inline-size: 148px;
-  block-size: 148px;
-  padding: 5px;
+  inline-size: 104px;
+  block-size: 104px;
+  padding: 4px;
   border-radius: 50%;
   cursor: pointer;
   transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
@@ -557,9 +557,22 @@ dd {
   transform: scale(0.98);
 }
 
-@media (min-width: 780px) {
+@media (min-width: 780px) and (pointer: coarse) {
   .hud-minimap {
-    display: flex;
+    inline-size: 120px;
+    block-size: 120px;
+  }
+}
+
+@media (min-width: 780px) and (pointer: fine) {
+  .hud-minimap {
+    inset-block-end: 0.75rem;
+    inset-inline-start: auto;
+    inset-inline-end: 0.75rem;
+    z-index: 15;
+    inline-size: 148px;
+    block-size: 148px;
+    padding: 5px;
   }
 }
 
@@ -580,19 +593,13 @@ dd {
   z-index: 18;
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: flex-end;
   pointer-events: none;
 }
 
 @media (min-width: 780px) and (pointer: fine) {
   .touch-controls {
     display: none;
-  }
-}
-
-@media (min-width: 780px) and (pointer: coarse) {
-  .hud-minimap {
-    inset-block-end: 10.5rem;
   }
 }
 
@@ -623,23 +630,6 @@ dd {
 .dpad__left { grid-column: 1; grid-row: 2; }
 .dpad__right { grid-column: 3; grid-row: 2; }
 .dpad__down { grid-column: 2; grid-row: 3; }
-
-.action-btn {
-  pointer-events: auto;
-  inline-size: 58px;
-  block-size: 58px;
-  border-radius: 50%;
-  background-color: var(--accent-red);
-  border: 3px solid var(--ui-border);
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.5);
-  font-family: var(--font-pixel);
-  font-size: 1rem;
-  color: #fff;
-}
-
-.action-btn:active {
-  transform: translateY(2px);
-}
 
 /* ==========================================================================
    Pokémon-Style NPC Dialogue Box
