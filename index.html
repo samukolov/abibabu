@@ -137,9 +137,22 @@
     </button>
 
     <!-- ===================================================================
-         Mobile On-Screen D-Pad
+         Mobile On-Screen Map Button & D-Pad
          =================================================================== -->
     <div class="touch-controls" aria-label="Сенсорне керування" data-i18n-aria-label="a11y.touchControls">
+      <button
+        type="button"
+        id="touch-map"
+        class="action-btn"
+        aria-label="Мінікарта міста — натисніть, щоб відкрити карту регіону"
+        data-i18n-aria-label="a11y.minimap"
+      >
+        <svg class="action-btn__icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+          <line x1="9" y1="3" x2="9" y2="18"></line>
+          <line x1="15" y1="6" x2="15" y2="21"></line>
+        </svg>
+      </button>
       <div class="dpad">
         <button type="button" class="dpad__btn dpad__up" data-dir="up" aria-label="Вгору">▲</button>
         <button type="button" class="dpad__btn dpad__left" data-dir="left" aria-label="Ліворуч">◀</button>

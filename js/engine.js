@@ -4032,19 +4032,24 @@
 
     const regionModal = document.getElementById("region-modal");
     attachDialogFallbacks(regionModal);
-    document.getElementById("minimap-trigger")?.addEventListener("click", () => {
+    const openRegionModal = () => {
       closeDialogue();
       cancelAutoWalk();
       keysHeld.clear();
+      state.camVelX = 0;
+      state.camVelY = 0;
       player.path = [];
       state.clickTarget = null;
       sfxTalk();
       if (regionModal && !regionModal.open) {
         regionModal.removeAttribute("data-closing");
         regionModal.showModal();
+        regionModal.scrollTop = 0;
         renderRegionMap();
       }
-    });
+    };
+    document.getElementById("minimap-trigger")?.addEventListener("click", openRegionModal);
+    document.getElementById("touch-map")?.addEventListener("click", openRegionModal);
     document.getElementById("region-close")?.addEventListener("click", () => closeModalSmooth(regionModal));
     document.getElementById("region-return")?.addEventListener("click", () => closeModalSmooth(regionModal));
 
