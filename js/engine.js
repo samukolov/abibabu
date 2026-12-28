@@ -3676,13 +3676,14 @@
     return null;
   }
 
-  const PAN_THRESHOLD_TOUCH = 10;
+  const PAN_THRESHOLD_TOUCH = 8;
   const PAN_THRESHOLD_MOUSE = 8;
 
   const panState = {
     activePointers: new Set(),
     pointerId: null,
     pointerType: "",
+    lastPointerType: "",
     startX: 0,
     startY: 0,
     lastX: 0,
@@ -3737,7 +3738,6 @@
     const wasPanning = state.isPanning;
     const didPan = panState.didPan;
     const stoppedInertia = panState.stoppedInertia;
-    const pointerType = panState.pointerType;
     const now = performance.now();
 
     if (wasPanning) {
@@ -3775,16 +3775,8 @@
     panState.vx = 0;
     panState.vy = 0;
 
-    if (isCancel) return;
-
-    if (didPan || stoppedInertia) {
+    if (!isCancel && (didPan || stoppedInertia)) {
       panState.suppressClickUntil = now + 450;
-      return;
-    }
-
-    if (pointerType === "touch" || pointerType === "pen") {
-      panState.suppressClickUntil = now + 450;
-      handleCanvasTap(e.clientX, e.clientY, true);
     }
   }
 
@@ -3792,7 +3784,11 @@
     if (e.pointerType === "mouse" && e.button !== 0) return;
     if (isOverlayOpen()) return;
 
+    if (e.isPrimary && panState.pointerId === null) {
+      panState.activePointers.clear();
+    }
     panState.activePointers.add(e.pointerId);
+    panState.lastPointerType = e.pointerType;
 
     if (panState.activePointers.size > 1) {
       if (state.isPanning && panState.pointerId !== null) {
@@ -3887,8 +3883,13 @@
     canvas.classList.toggle("is-pointer", Boolean(state.hoverBuilding || state.hoverNpc));
   });
 
-  canvas.addEventListener("pointerup", (e) => finishPanPointer(e, false));
-  canvas.addEventListener("pointercancel", (e) => finishPanPointer(e, true));
+  window.addEventListener("pointerup", (e) => finishPanPointer(e, false));
+  window.addEventListener("pointercancel", (e) => finishPanPointer(e, true));
+  canvas.addEventListener("lostpointercapture", (e) => {
+    if (panState.pointerId === e.pointerId && state.isPanning) {
+      finishPanPointer(e, true);
+    }
+  });
 
   canvas.addEventListener("pointerleave", () => {
     state.hoverBuilding = null;
@@ -3901,7 +3902,8 @@
       panState.suppressClickUntil = 0;
       return;
     }
-    handleCanvasTap(e.clientX, e.clientY, false);
+    const fromTouch = panState.lastPointerType === "touch" || panState.lastPointerType === "pen";
+    handleCanvasTap(e.clientX, e.clientY, fromTouch);
   });
 
   /* ------------------------------------------------------------------------
