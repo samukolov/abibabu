@@ -108,6 +108,12 @@
   const buildingSignGlow = Object.fromEntries(BUILDINGS.map((b) => [b.id, 0]));
 
   const keysHeld = new Set();
+  const joystick = {
+    primary: null,
+    secondary: null,
+    isDiagonal: false,
+    reset: null,
+  };
 
   /* ------------------------------------------------------------------------
      DOM & Image Preloader + Cached Offscreen City Ground
@@ -1649,7 +1655,10 @@
 
   function updatePlayer(dt) {
     if (state.doorCooldown > 0) state.doorCooldown = Math.max(0, state.doorCooldown - dt);
-    if (isOverlayOpen()) return;
+    if (isOverlayOpen()) {
+      joystick.reset?.();
+      return;
+    }
 
     if (player.moving) {
       player.moveProgress += dt * player.speed;
@@ -1691,6 +1700,19 @@
       player.path = [];
       state.clickTarget = null;
       tryStartPlayerStep(kbDir);
+    } else if (joystick.primary) {
+      state.cameraFree = false;
+      state.camVelX = 0;
+      state.camVelY = 0;
+      cancelAutoWalk();
+      player.path = [];
+      state.clickTarget = null;
+      const preferSecondary = joystick.isDiagonal && joystick.secondary && player.stepCount % 2 === 1;
+      const firstDir = preferSecondary ? joystick.secondary : joystick.primary;
+      const secondDir = preferSecondary ? joystick.primary : joystick.secondary;
+      if (!tryStartPlayerStep(firstDir) && secondDir) {
+        tryStartPlayerStep(secondDir);
+      }
     } else if (player.path.length > 0) {
       const nextDir = player.path.shift();
       if (!tryStartPlayerStep(nextDir)) {
@@ -3953,6 +3975,7 @@
   window.addEventListener("keyup", (e) => keysHeld.delete(e.code));
   window.addEventListener("blur", () => {
     keysHeld.clear();
+    joystick.reset?.();
     panState.activePointers.clear();
     panState.pointerId = null;
     panState.pointerType = "";
@@ -3963,21 +3986,116 @@
   });
 
   function setupTouchControls() {
-    const dirMap = { up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight" };
-    document.querySelectorAll("[data-dir]").forEach((btn) => {
-      const code = dirMap[btn.getAttribute("data-dir")];
-      const press = (e) => {
-        e.preventDefault();
-        keysHeld.add(code);
-      };
-      const release = (e) => {
-        e.preventDefault();
-        keysHeld.delete(code);
-      };
-      btn.addEventListener("pointerdown", press);
-      btn.addEventListener("pointerup", release);
-      btn.addEventListener("pointercancel", release);
-      btn.addEventListener("pointerleave", release);
+    const pad = document.getElementById("touch-joystick");
+    const knob = document.getElementById("touch-joystick-knob");
+    if (!pad || !knob) return;
+
+    const MAX_RADIUS = 32;
+    const DEADZONE = 10;
+    let activePointerId = null;
+    let centerX = 0;
+    let centerY = 0;
+
+    const resetJoystick = () => {
+      if (activePointerId !== null) {
+        try {
+          if (pad.hasPointerCapture?.(activePointerId)) {
+            pad.releasePointerCapture(activePointerId);
+          }
+        } catch (_) {}
+      }
+      activePointerId = null;
+      joystick.primary = null;
+      joystick.secondary = null;
+      joystick.isDiagonal = false;
+      pad.classList.remove("is-active");
+      pad.removeAttribute("data-active-dirs");
+      knob.style.transform = "translate3d(0px, 0px, 0px)";
+    };
+
+    joystick.reset = resetJoystick;
+
+    const updateFromPoint = (clientX, clientY) => {
+      const dx = clientX - centerX;
+      const dy = clientY - centerY;
+      const dist = Math.hypot(dx, dy);
+
+      const clampedDist = Math.min(dist, MAX_RADIUS);
+      const scale = dist > 0 ? clampedDist / dist : 0;
+      const kx = dx * scale;
+      const ky = dy * scale;
+      knob.style.transform = `translate3d(${kx.toFixed(1)}px, ${ky.toFixed(1)}px, 0px)`;
+
+      if (dist < DEADZONE) {
+        joystick.primary = null;
+        joystick.secondary = null;
+        joystick.isDiagonal = false;
+        pad.removeAttribute("data-active-dirs");
+        return;
+      }
+
+      const absX = Math.abs(dx);
+      const absY = Math.abs(dy);
+      const horiz = dx >= 0 ? "right" : "left";
+      const vert = dy >= 0 ? "down" : "up";
+      const major = Math.max(absX, absY);
+      const minor = Math.min(absX, absY);
+      const minorRatio = major > 0 ? minor / major : 0;
+
+      joystick.primary = absX >= absY ? horiz : vert;
+      joystick.secondary = minorRatio > 0.25 ? (absX >= absY ? vert : horiz) : null;
+      joystick.isDiagonal = minorRatio > 0.55;
+
+      const activeDirs =
+        joystick.isDiagonal && joystick.secondary
+          ? `${joystick.primary} ${joystick.secondary}`
+          : joystick.primary;
+      pad.setAttribute("data-active-dirs", activeDirs);
+    };
+
+    pad.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (isOverlayOpen()) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      if (activePointerId !== null) return;
+      activePointerId = e.pointerId;
+
+      const rect = pad.getBoundingClientRect();
+      centerX = rect.left + rect.width / 2;
+      centerY = rect.top + rect.height / 2;
+
+      pad.classList.add("is-active");
+      try {
+        pad.setPointerCapture(e.pointerId);
+      } catch (_) {}
+
+      updateFromPoint(e.clientX, e.clientY);
+    });
+
+    pad.addEventListener("pointermove", (e) => {
+      if (e.pointerId !== activePointerId) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (isOverlayOpen()) {
+        resetJoystick();
+        return;
+      }
+      updateFromPoint(e.clientX, e.clientY);
+    });
+
+    const onEnd = (e) => {
+      if (e.pointerId !== activePointerId) return;
+      e.preventDefault();
+      e.stopPropagation();
+      resetJoystick();
+    };
+
+    pad.addEventListener("pointerup", onEnd);
+    pad.addEventListener("pointercancel", onEnd);
+    pad.addEventListener("lostpointercapture", (e) => {
+      if (e.pointerId === activePointerId) resetJoystick();
     });
   }
 

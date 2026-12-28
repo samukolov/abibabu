@@ -153,11 +153,12 @@
           <line x1="15" y1="6" x2="15" y2="21"></line>
         </svg>
       </button>
-      <div class="dpad">
-        <button type="button" class="dpad__btn dpad__up" data-dir="up" aria-label="Вгору">▲</button>
-        <button type="button" class="dpad__btn dpad__left" data-dir="left" aria-label="Ліворуч">◀</button>
-        <button type="button" class="dpad__btn dpad__down" data-dir="down" aria-label="Вниз">▼</button>
-        <button type="button" class="dpad__btn dpad__right" data-dir="right" aria-label="Праворуч">▶</button>
+      <div id="touch-joystick" class="joystick" aria-label="Джойстик руху персонажа">
+        <span class="joystick__dir joystick__dir--up" aria-hidden="true">▲</span>
+        <span class="joystick__dir joystick__dir--right" aria-hidden="true">▶</span>
+        <span class="joystick__dir joystick__dir--down" aria-hidden="true">▼</span>
+        <span class="joystick__dir joystick__dir--left" aria-hidden="true">◀</span>
+        <div id="touch-joystick-knob" class="joystick__knob" aria-hidden="true"></div>
       </div>
     </div>
 
