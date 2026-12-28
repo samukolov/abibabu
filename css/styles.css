@@ -590,6 +590,12 @@ dd {
   }
 }
 
+@media (min-width: 780px) and (pointer: coarse) {
+  .hud-minimap {
+    inset-block-end: 10.5rem;
+  }
+}
+
 .dpad {
   display: grid;
   grid-template-columns: repeat(3, 44px);
