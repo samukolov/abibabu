@@ -684,8 +684,16 @@
       const val = t(el.getAttribute("data-i18n-aria-label"));
       if (val) el.setAttribute("aria-label", val);
     });
-    document.querySelectorAll("[data-lang]").forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === lang));
+    document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
+      const code = btn.querySelector(".lang-toggle__code");
+      const label = lang.toUpperCase();
+      if (code) {
+        code.textContent = label;
+        code.setAttribute("lang", lang);
+      } else {
+        btn.textContent = label;
+      }
+      btn.setAttribute("data-current-lang", lang);
     });
 
     const moveSelect = document.getElementById("move-to-select");
@@ -3973,10 +3981,10 @@
   }
 
   function setupUiControls() {
-    document.querySelectorAll("[data-lang]").forEach((btn) => {
+    document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const next = btn.getAttribute("data-lang");
-        if (next && next !== state.lang) applyLanguage(next, true);
+        const next = state.lang === "uk" ? "en" : "uk";
+        applyLanguage(next, true);
       });
     });
 

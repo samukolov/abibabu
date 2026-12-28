@@ -25,7 +25,7 @@ window.ABIBABU_WORLD.I18N = {
       soundOff: "Ретро-звуки вимкнено",
     },
     controls: {
-      langGroup: "Вибір мови",
+      langToggle: "Перемкнути мову на англійську",
       soundToggle: "Увімкнути або вимкнути ретро-звуки",
       helpToggle: "Керування та легенда",
     },
@@ -1066,7 +1066,7 @@ window.ABIBABU_WORLD.I18N = {
       soundOff: "Retro sound effects muted",
     },
     controls: {
-      langGroup: "Language switcher",
+      langToggle: "Switch language to Ukrainian",
       soundToggle: "Toggle retro sound effects",
       helpToggle: "Controls and world guide",
     },

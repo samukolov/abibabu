@@ -465,26 +465,6 @@ dd {
   gap: 0.45rem;
 }
 
-.lang-switch {
-  display: inline-flex;
-  padding: 2px;
-}
-
-.lang-btn {
-  min-inline-size: 2.2rem;
-  min-block-size: 2.1rem;
-  padding-inline: 0.45rem;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--ui-muted);
-}
-
-.lang-btn[aria-pressed="true"] {
-  background-color: var(--ui-ink);
-  color: var(--ui-bg-solid);
-}
-
 .hud-icon-btn {
   display: inline-grid;
   place-items: center;
@@ -492,11 +472,28 @@ dd {
   min-block-size: 2.45rem;
   font-family: var(--font-pixel);
   font-size: 0.72rem;
-  transition: background-color 140ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
 }
 
 .hud-icon-btn:hover {
   background-color: var(--ui-surface);
+}
+
+.lang-toggle {
+  padding-inline: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ui-ink);
+}
+
+.lang-toggle:hover {
+  border-color: rgba(244, 185, 66, 0.72);
+}
+
+.lang-toggle:active {
+  transform: translateY(1px);
 }
 
 /* Bottom Left Controls Hint */
