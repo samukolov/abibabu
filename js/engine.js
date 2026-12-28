@@ -4010,10 +4010,19 @@
 
     const helpModal = document.getElementById("help-modal");
     attachDialogFallbacks(helpModal);
+    helpModal?.addEventListener("close", () => {
+      try {
+        window.sessionStorage.setItem("abibabu-welcomed", "1");
+      } catch (_) {}
+    });
     document.getElementById("help-toggle")?.addEventListener("click", () => {
       closeDialogue();
       cancelAutoWalk();
-      helpModal?.showModal();
+      if (helpModal && !helpModal.open) {
+        helpModal.removeAttribute("data-closing");
+        helpModal.showModal();
+        helpModal.scrollTop = 0;
+      }
     });
     document.getElementById("help-close")?.addEventListener("click", () => closeModalSmooth(helpModal));
 
@@ -4299,18 +4308,11 @@
       alreadyWelcomed = window.sessionStorage.getItem("abibabu-welcomed") === "1";
     } catch (_) {}
     const bModal = document.getElementById("building-modal");
-    const wModal = document.getElementById("welcome-modal");
-    if (!alreadyWelcomed && !bModal?.open && wModal && !wModal.open) {
-      wModal.removeAttribute("data-closing");
-      wModal.showModal();
-      wModal.scrollTop = 0;
-      if (window.matchMedia("(pointer: fine)").matches) {
-        document.getElementById("welcome-enter-btn")?.focus({ preventScroll: true });
-      }
-      wModal.scrollTop = 0;
-      window.requestAnimationFrame(() => {
-        wModal.scrollTop = 0;
-      });
+    const hModal = document.getElementById("help-modal");
+    if (!alreadyWelcomed && !bModal?.open && hModal && !hModal.open) {
+      hModal.removeAttribute("data-closing");
+      hModal.showModal();
+      hModal.scrollTop = 0;
     } else {
       canvas.focus({ preventScroll: true });
     }
