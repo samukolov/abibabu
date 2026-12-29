@@ -112,7 +112,7 @@ window.ABIBABU_WORLD.I18N = {
       copyError: "Не вдалося скопіювати автоматично.",
     },
     help: {
-      title: "Як досліджувати ABIBABU Town",
+      title: "Керування",
       k1Title: "Стрілки / WASD:",
       k1Desc: "Керуйте персонажем та прогулюйтесь містом.",
       k2Title: "Вхід у будівлі:",
@@ -1153,7 +1153,7 @@ window.ABIBABU_WORLD.I18N = {
       copyError: "Could not copy automatically.",
     },
     help: {
-      title: "Exploring ABIBABU Town",
+      title: "Controls",
       k1Title: "Arrow Keys / WASD:",
       k1Desc: "Walk your character freely around town.",
       k2Title: "Enter Buildings:",
